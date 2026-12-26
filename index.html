@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YZ Studio — أدوات احترافية لصنّاع المحتوى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-main: #09090B;
+      --bg-card: #111113;
+      --border-subtle: #27272A;
+      --text-primary: #FAFAFA;
+      --text-muted: #A1A1AA;
+      --accent-green: #74C298;
+      --accent-rose: #D66C6C;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-primary {
+      background-color: #FAFAFA;
+      color: #09090B;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid #3F3F46;
+      color: #FAFAFA;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-outline:hover { background-color: #18181B; border-color: #71717A; }
+    .tab-active {
+      background-color: #FAFAFA;
+      color: #09090B;
+      border-color: #FAFAFA;
+    }
+    .badge-live {
+      background-color: rgba(116, 194, 152, 0.12);
+      color: #74C298;
+      border: 1px solid rgba(116, 194, 152, 0.3);
+    }
+    .badge-rose {
+      background-color: rgba(214, 108, 108, 0.12);
+      color: #D66C6C;
+      border: 1px solid rgba(214, 108, 108, 0.3);
+    }
+    .orb-ring {
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    @keyframes subtlePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.92); }
+    }
+    .pulse-dot { animation: subtlePulse 1.8s ease-in-out infinite; }
+  </style>
+  <link rel="icon" type="image/jpeg" href="assets/yz-logo.jpg" />
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090B]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-3">
+        <img src="assets/yz-logo.jpg" alt="YZ Studio Logo" class="h-9 w-9 rounded-lg border border-zinc-800 object-cover" />
+        <div class="leading-tight">
+          <div class="text-sm font-extrabold tracking-tight text-white">YZ Studio</div>
+          <div class="text-[11px] text-zinc-400" data-i18n="brandSub">أدوات لصنّاع المحتوى</div>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm text-zinc-400 md:flex">
+        <a href="#apps" class="font-semibold text-white transition hover:text-[#74C298]" data-i18n="navApps">البرامج</a>
+        <a href="#product-detail" class="transition hover:text-white" data-i18n="navPreview">معاينة YZ Clean PC</a>
+        <a href="#render-mode" class="transition hover:text-white" data-i18n="navRender">وضع الرندر</a>
+        <a href="#reviews" class="transition hover:text-white" data-i18n="navReviews">التقييمات</a>
+        <a href="#donate" class="transition hover:text-white" data-i18n="navDonate">ادعم الاستوديو</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="langToggle" type="button" class="btn-outline rounded-lg px-3 py-1.5 text-xs font-semibold">EN</button>
+        <a href="#apps" class="btn-primary rounded-lg px-3.5 py-1.5 text-xs font-bold sm:text-sm" data-i18n="navExplore">البرامج</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Studio Hero -->
+    <section class="mx-auto max-w-6xl px-4 pb-12 pt-12 sm:px-6 sm:pt-16">
+      <div class="mx-auto max-w-3xl text-center">
+        <div class="badge-live mb-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold">
+          <span class="h-2 w-2 rounded-full bg-[#74C298]"></span>
+          <span data-i18n="heroBadge">YZ Studio • أدوات ويندوز وإضافات لصنّاع المحتوى</span>
+        </div>
+
+        <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl" data-i18n="heroTitle">
+          أدوات خفيفة وسريعة — مبنية عشان تشتغل وتبدع بدون تعطيل
+        </h1>
+
+        <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg" data-i18n="heroDesc">
+          المنصة الرسمية لكل برامج وإضافات YZ Studio في مكان واحد؛ أدوات عملية، أوفلاين بالكامل، ومصممة للمصممين وصنّاع المحتوى بدون إعلانات أو تعقيد.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="#apps" class="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold sm:text-base">
+            <span data-i18n="ctaApps">استعرض البرامج</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a href="#donate" class="btn-outline inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold sm:text-base">
+            <span aria-hidden="true">♡</span>
+            <span data-i18n="ctaDonate">ادعم الاستوديو (Donate)</span>
+          </a>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-zinc-500">
+          <span data-i18n="trust1">✓ أدوات أوفلاين 100% تحترم خصوصيتك</span>
+          <span data-i18n="trust2">✓ مصممة لبيئة المونتاج والتصميم والـ 3D</span>
+          <span data-i18n="trust3">✓ دعم عربي وإنجليزي كامل</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="apps" class="border-t border-zinc-900 py-14">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mb-8 max-w-2xl">
+          <h2 class="text-2xl font-extrabold text-white sm:text-3xl" data-i18n="appsHeading">برامج YZ Studio</h2>
+          <p class="mt-1.5 text-sm text-zinc-400" data-i18n="appsSub">نبدأ ببرنامجنا الرئيسي YZ Clean PC، ومعاه أدوات وإضافات جديدة قيد التطوير لصنّاع المحتوى.</p>
+        </div>
+
+        <div id="productsGrid" class="grid gap-5 md:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <!-- Featured Product Deep-Dive & Real Screenshots Preview -->
+    <section id="product-detail" class="border-t border-zinc-900 py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl">
+            <span class="inline-block rounded-full border border-zinc-700 px-3 py-1 text-[11px] font-semibold text-zinc-300" data-i18n="spotlightTag">المنتج الرئيسي • متاح للتحميل الآن</span>
+            <h2 id="detailTitle" class="mt-3 text-2xl font-extrabold text-white sm:text-4xl">YZ Clean PC</h2>
+            <p id="detailDesc" class="mt-2 text-sm leading-relaxed text-zinc-400 sm:text-base"></p>
+          </div>
+          <a id="detailDownloadBtn" href="https://apps.microsoft.com/detail/9N2TQQZ48D86" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center justify-center gap-2.5 self-start rounded-xl px-5 py-3 text-sm font-bold md:self-auto">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/></svg>
+            <span data-i18n="ctaStore">تنزيل من Microsoft Store</span>
+          </a>
+        </div>
+
+        <!-- 6 Real In-App Screenshots Switcher -->
+        <div class="mb-4 flex flex-wrap items-center justify-center gap-2">
+          <button type="button" class="preview-tab tab-active rounded-lg border border-zinc-800 px-3.5 py-2 text-xs font-bold transition" data-preview="dashboard" data-i18n="tabDash">لوحة التحكم ووضع الرندر</button>
+          <button type="button" class="preview-tab rounded-lg border border-zinc-800 bg-zinc-900/60 px-3.5 py-2 text-xs font-semibold text-zinc-300 transition hover:text-white" data-preview="cleaner" data-i18n="tabCleaner">تنظيف الهارد C</button>
+          <button type="button" class="preview-tab rounded-lg border border-zinc-800 bg-zinc-900/60 px-3.5 py-2 text-xs font-semibold text-zinc-300 transition hover:text-white" data-preview="background" data-i18n="tabBg">برامج الخلفية</button>
+          <button type="button" class="preview-tab rounded-lg border border-zinc-800 bg-zinc-900/60 px-3.5 py-2 text-xs font-semibold text-zinc-300 transition hover:text-white" data-preview="space" data-i18n="tabSpace">فحص المساحة والمكررات</button>
+          <button type="button" class="preview-tab rounded-lg border border-zinc-800 bg-zinc-900/60 px-3.5 py-2 text-xs font-semibold text-zinc-300 transition hover:text-white" data-preview="drives" data-i18n="tabDrives">فحص وإصلاح الهارد</button>
+          <button type="button" class="preview-tab rounded-lg border border-zinc-800 bg-zinc-900/60 px-3.5 py-2 text-xs font-semibold text-zinc-300 transition hover:text-white" data-preview="autostart" data-i18n="tabAuto">التشغيل التلقائي وكرة YZ</button>
+        </div>
+
+        <div class="surface-card mx-auto max-w-5xl overflow-hidden rounded-2xl p-2 sm:p-3">
+          <div class="mb-2 flex items-center justify-between px-2 py-1 text-xs text-zinc-500">
+            <div class="flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span>
+            </div>
+            <span id="previewCaption" class="font-medium text-zinc-400">YZ Clean PC — لوحة التحكم ووضع الرندر</span>
+            <span>v1.0.0</span>
+          </div>
+          <img id="previewImg" src="assets/dashboard.jpg" alt="YZ Clean PC Real UI" class="w-full rounded-xl border border-zinc-800/80 object-cover" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Feature: Render Mode Interactive Simulator -->
+    <section id="render-mode" class="border-t border-zinc-900 py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl">
+            <span class="badge-live inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-bold">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#74C298]"></span>
+              <span data-i18n="rmBadge">الميزة الأبرز في YZ Clean PC</span>
+            </span>
+            <h2 class="mt-3 text-2xl font-extrabold text-white sm:text-4xl" data-i18n="rmHeading">وضع الرندر والتركيز (Render Mode)</h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400 sm:text-base" data-i18n="rmSub">
+              احمِ برنامج الرندر أو المونتاج اللي شغال عليه واقفل أو جمّد أي تطبيقات جانبية بتسحب رامات أو بروسيسور بضغطة زر، مع كرة YZ العائمة على سطح المكتب.
+            </p>
+          </div>
+          <button id="rmToggleBtn" type="button" class="btn-primary inline-flex items-center justify-center gap-2.5 self-start rounded-xl px-5 py-3 text-sm font-bold md:self-auto">
+            <span id="rmToggleDot" class="h-2.5 w-2.5 rounded-full bg-zinc-500"></span>
+            <span id="rmToggleLabel">تفعيل وضع الرندر</span>
+          </button>
+        </div>
+
+        <div class="grid gap-5 lg:grid-cols-12">
+          <div class="surface-card rounded-3xl p-5 sm:p-7 lg:col-span-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/80 pb-4">
+              <div>
+                <div class="text-xs font-semibold text-zinc-400" data-i18n="rmSimLabel">اختر برنامج الشغل المحمي حالياً</div>
+                <div id="rmAppTabs" class="mt-2.5 flex flex-wrap gap-2"></div>
+              </div>
+              <div id="rmStatusPill" class="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs font-bold text-zinc-300"></div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-3 gap-3">
+              <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-3.5">
+                <div class="text-[11px] text-zinc-500" data-i18n="rmStatRam">رامات تم توفيرها</div>
+                <div id="rmRamVal" class="mt-1 text-lg font-extrabold text-white sm:text-xl" dir="ltr">0.0 GB</div>
+              </div>
+              <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-3.5">
+                <div class="text-[11px] text-zinc-500" data-i18n="rmStatCpu">تركيز المعالج للرندر</div>
+                <div id="rmCpuVal" class="mt-1 text-lg font-extrabold text-white sm:text-xl" dir="ltr">64%</div>
+              </div>
+              <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-3.5">
+                <div class="text-[11px] text-zinc-500" data-i18n="rmStatBlocked">تطبيقات تم إيقافها</div>
+                <div id="rmBlockedVal" class="mt-1 text-lg font-extrabold text-white sm:text-xl" dir="ltr">0 / 4</div>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <div class="mb-2.5 flex items-center justify-between text-xs text-zinc-400">
+                <span data-i18n="rmProcTitle">البرامج الجارية على الجهاز</span>
+                <span class="text-[11px] text-zinc-500" data-i18n="rmProcHint">اضغط على أي تطبيق خلفي للسماح به أو إيقافه</span>
+              </div>
+              <div id="rmProcessList" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4 lg:col-span-5">
+            <div class="surface-card flex items-center justify-between gap-4 rounded-3xl p-5">
+              <div>
+                <div class="text-xs font-bold text-white" data-i18n="rmOrbTitle">كرة YZ العائمة (Desktop Orb)</div>
+                <p class="mt-1 text-xs leading-relaxed text-zinc-400" data-i18n="rmOrbDesc">
+                  تظهر بشكل أنيق وخفيف على سطح المكتب أثناء الرندر لمتابعة الحالة وتبديل الوضع فوراً.
+                </p>
+              </div>
+              <button id="rmOrbBtn" type="button" aria-label="Toggle Render Mode Orb" class="orb-ring flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-full border-2 border-zinc-700 bg-black text-center shadow-lg transition">
+                <span id="rmOrbDot" class="h-2.5 w-2.5 rounded-full bg-zinc-500"></span>
+                <span id="rmOrbText" class="mt-1 text-[10px] font-extrabold tracking-wide text-zinc-400">IDLE</span>
+              </button>
+            </div>
+
+            <div class="surface-card flex-1 space-y-4 rounded-3xl p-5">
+              <div class="flex items-start gap-3">
+                <div class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#74C298]/15 text-xs font-bold text-[#74C298]">1</div>
+                <div>
+                  <h3 class="text-sm font-bold text-white" data-i18n="rmP1Title">بروفايلات جاهزة بضغطة واحدة</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-zinc-400" data-i18n="rmP1Desc">بروفايلات سريعة زي Blender Only وAfter Effects + Browser وPhotoshop + Browser.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 border-t border-zinc-800/80 pt-4">
+                <div class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#D66C6C]/15 text-xs font-bold text-[#D66C6C]">2</div>
+                <div>
+                  <h3 class="text-sm font-bold text-white" data-i18n="rmP2Title">إغلاق نهائي أو تجميد مؤقت</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-zinc-400" data-i18n="rmP2Desc">اختار بين إغلاق البرامج الخلفية تماماً أو تجميدها مؤقتاً مع حفظ التابات المفتوحة.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 border-t border-zinc-800/80 pt-4">
+                <div class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-zinc-800 text-xs font-bold text-zinc-200">3</div>
+                <div>
+                  <h3 class="text-sm font-bold text-white" data-i18n="rmP3Title">حماية كاملة لخصوصيتك</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-zinc-400" data-i18n="rmP3Desc">يعمل أوفلاين 100% بدون أي اتصال خارجي ولا يمس تسجيلات دخولك أو مشاريعك.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unified Studio Donate Section -->
+        <!-- Community Reviews & Critique Section -->
+    <section id="reviews" class="border-t border-zinc-900 py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div class="mb-2 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs text-[#74C298]" data-i18n="revBadge">الآراء والنقد البنّاء</div>
+            <h2 class="text-2xl font-extrabold text-white sm:text-3xl" data-i18n="revTitle">التقييمات وتعليقات المستخدمين</h2>
+            <p class="mt-2 max-w-2xl text-sm text-zinc-400" data-i18n="revDesc">رأيك ونقدك الصريح يساعدنا نطوّر YZ Clean PC في كل تحديث. شارك تجربتك، بلّغ عن مشكلة، أو اقترح ميزة جديدة.</p>
+          </div>
+          <a href="https://apps.microsoft.com/detail/9N2TQQZ48D86" target="_blank" rel="noopener noreferrer" class="btn-outline inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold sm:text-sm" data-i18n="revStoreBtn">
+            قيّم على Microsoft Store ↗
+          </a>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12">
+          <!-- Write a Review / Critique Form -->
+          <div class="surface-card rounded-2xl p-6 lg:col-span-5">
+            <div class="mb-5 flex items-center justify-between border-b border-zinc-800 pb-4">
+              <div>
+                <div class="text-xs text-zinc-400" data-i18n="revAvgLabel">متوسط التقييم</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span id="revAvgScore" class="text-3xl font-extrabold text-white">—</span>
+                  <span class="text-xs text-zinc-500">/ 5</span>
+                </div>
+              </div>
+              <div class="text-end">
+                <div id="revAvgStars" class="text-base tracking-wider text-amber-400">★★★★★</div>
+                <div id="revTotalCount" class="mt-1 text-xs text-zinc-500">0 تقييم</div>
+              </div>
+            </div>
+
+            <form id="reviewForm" class="space-y-4">
+              <div>
+                <label class="mb-2 block text-xs font-semibold text-zinc-300" data-i18n="revRateLabel">تقييمك للبرنامج</label>
+                <div class="flex items-center gap-3">
+                  <div id="starPicker" class="flex items-center gap-1" role="radiogroup" aria-label="Rating">
+                    <button type="button" data-star="1" class="star-btn text-2xl transition hover:scale-110 text-amber-400" aria-label="1 star">★</button>
+                    <button type="button" data-star="2" class="star-btn text-2xl transition hover:scale-110 text-amber-400" aria-label="2 stars">★</button>
+                    <button type="button" data-star="3" class="star-btn text-2xl transition hover:scale-110 text-amber-400" aria-label="3 stars">★</button>
+                    <button type="button" data-star="4" class="star-btn text-2xl transition hover:scale-110 text-amber-400" aria-label="4 stars">★</button>
+                    <button type="button" data-star="5" class="star-btn text-2xl transition hover:scale-110 text-amber-400" aria-label="5 stars">★</button>
+                  </div>
+                  <span id="starLabel" class="text-xs font-semibold text-[#74C298]">ممتاز (5/5)</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="mb-2 block text-xs font-semibold text-zinc-300" data-i18n="revTypeLabel">نوع التعليق</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" data-rtype="general" class="rtype-btn tab-active rounded-xl border border-zinc-800 px-2.5 py-2 text-xs font-bold transition" data-i18n="revTypeGeneral">تقييم عام</button>
+                  <button type="button" data-rtype="critique" class="rtype-btn rounded-xl border border-zinc-800 bg-zinc-950 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition hover:border-zinc-600" data-i18n="revTypeCritique">نقد / مشكلة</button>
+                  <button type="button" data-rtype="idea" class="rtype-btn rounded-xl border border-zinc-800 bg-zinc-950 px-2.5 py-2 text-xs font-semibold text-zinc-300 transition hover:border-zinc-600" data-i18n="revTypeIdea">اقتراح ميزة</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="revName" class="mb-1.5 block text-xs font-semibold text-zinc-300" data-i18n="revNameLabel">الاسم (اختياري)</label>
+                <input id="revName" type="text" maxlength="40" class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-zinc-500" placeholder="اسمك أو لقبك..." />
+              </div>
+
+              <div>
+                <label for="revComment" class="mb-1.5 block text-xs font-semibold text-zinc-300" data-i18n="revCommentLabel">تعليقك أو نقدك</label>
+                <textarea id="revComment" rows="3" maxlength="500" required class="w-full resize-none rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-zinc-500" placeholder="اكتب تجربتك بصراحة، أي نقد أو ملاحظة أو فكرة للتحديث الجاي..."></textarea>
+              </div>
+
+              <button id="revSubmitBtn" type="submit" class="btn-primary w-full rounded-xl py-2.5 text-sm font-bold transition" data-i18n="revSubmitBtn">نشر التعليق</button>
+              <p id="revStatus" class="hidden text-center text-xs font-semibold text-[#74C298]"></p>
+            </form>
+          </div>
+
+          <!-- Reviews Feed -->
+          <div class="surface-card flex flex-col rounded-2xl p-6 lg:col-span-7">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-4">
+              <h3 class="text-sm font-bold text-white" data-i18n="revFeedTitle">أحدث التعليقات</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-rfilter="all" class="rfilter-btn tab-active rounded-lg border border-zinc-800 px-3 py-1 text-xs font-bold transition" data-i18n="revFilterAll">الكل</button>
+                <button type="button" data-rfilter="general" class="rfilter-btn rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs font-semibold text-zinc-400 transition hover:text-white" data-i18n="revTypeGeneral">تقييم عام</button>
+                <button type="button" data-rfilter="critique" class="rfilter-btn rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs font-semibold text-zinc-400 transition hover:text-white" data-i18n="revTypeCritique">نقد / مشكلة</button>
+                <button type="button" data-rfilter="idea" class="rfilter-btn rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs font-semibold text-zinc-400 transition hover:text-white" data-i18n="revTypeIdea">اقتراح ميزة</button>
+              </div>
+            </div>
+
+            <div id="reviewsList" class="flex-1 space-y-3 overflow-y-auto pr-1" style="max-height: 430px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section id="donate" class="border-t border-zinc-900 py-16">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="surface-card rounded-3xl p-6 sm:p-10">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <span class="inline-block rounded-full border border-zinc-700 px-3 py-1 text-[11px] font-semibold text-zinc-300" data-i18n="donateBadge">دعم اختياري • لتطوير برامج YZ Studio</span>
+              <h2 class="mt-3 text-2xl font-extrabold text-white sm:text-3xl" data-i18n="donateTitle">ادعم استمرار YZ Studio</h2>
+              <p class="mt-2 max-w-xl text-sm text-zinc-400" data-i18n="donateDesc">أدواتنا مجانية بالكامل وهتفضل مجانية. دعمك بأي مبلغ بيساعدنا نطور تحديثات جديدة وبرامج أكتر لصنّاع المحتوى.</p>
+            </div>
+            <div class="inline-flex self-start rounded-xl border border-zinc-800 bg-zinc-950 p-1">
+              <button type="button" id="currEgp" class="tab-active rounded-lg px-3.5 py-1.5 text-xs font-bold transition">EGP</button>
+              <button type="button" id="currUsd" class="rounded-lg px-3.5 py-1.5 text-xs font-semibold text-zinc-400 transition hover:text-white">USD</button>
+            </div>
+          </div>
+
+          <div class="mt-7">
+            <label class="mb-2.5 block text-xs font-semibold text-zinc-400" data-i18n="chooseAmount">اختر مبلغ الدعم أو اكتب مبلغاً مخصصاً</label>
+            <div id="amountGrid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-4"></div>
+            <div class="mt-3 flex items-center gap-2">
+              <input id="customAmount" type="number" min="1" placeholder="مبلغ آخر..." class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-zinc-500" />
+              <span id="customCurrLabel" class="rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-xs font-bold text-zinc-300">EGP</span>
+            </div>
+          </div>
+
+          <div class="mt-7">
+            <label class="mb-2.5 block text-xs font-semibold text-zinc-400" data-i18n="chooseMethod">اختر وسيلة الدفع</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" class="pay-tab tab-active rounded-xl border border-zinc-800 px-3 py-2.5 text-xs font-bold transition" data-method="instapay">InstaPay</button>
+              <button type="button" class="pay-tab rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-xs font-semibold text-zinc-300 transition hover:text-white" data-method="vodafone" data-i18n="methodVf">فودافون كاش</button>
+              <button type="button" class="pay-tab rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-xs font-semibold text-zinc-300 transition hover:text-white" data-method="intl" data-i18n="methodIntl">دولي / PayPal</button>
+            </div>
+          </div>
+
+          <div id="paymentPanel" class="mt-5 rounded-2xl border border-zinc-800 bg-zinc-950 p-5"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="about" class="border-t border-zinc-900 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-zinc-500 sm:flex-row sm:px-6">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/yz-logo.jpg" alt="YZ" class="h-6 w-6 rounded border border-zinc-800 object-cover" />
+        <span>© 2026 YZ Studio — Youssef AlNaruzi</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://apps.microsoft.com/detail/9N2TQQZ48D86" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">Microsoft Store</a>
+        <a href="https://github.com/YoussefAlNaruzi" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">GitHub</a>
+        <a href="https://youssefalnaruzi.github.io/YZ-Clean-PC/privacy.html" target="_blank" rel="noopener noreferrer" class="transition hover:text-white" data-i18n="privacyLink">سياسة الخصوصية</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Thank-You Modal -->
+  <div id="thanksModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="surface-card w-full max-w-md rounded-2xl p-6 text-center">
+      <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#74C298]/15 text-xl text-[#74C298]">✓</div>
+      <h3 class="text-lg font-bold text-white" data-i18n="thanksTitle">شكراً لدعمك!</h3>
+      <p id="thanksBody" class="mt-2 text-sm text-zinc-400"></p>
+      <button id="closeThanks" type="button" class="btn-primary mt-5 w-full rounded-xl py-2.5 text-sm font-bold" data-i18n="closeBtn">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-xl transition-opacity duration-200"></div>
+
+  <script>
+    const DEFAULT_CONFIG = {
+      instapay: '01090415359',
+      vodafone: '01090415359',
+      donateUrl: 'https://www.paypal.com/'
+    };
+
+    const PRODUCTS = [
+      {
+        id: 'yz-clean-pc',
+        nameAr: 'YZ Clean PC',
+        nameEn: 'YZ Clean PC',
+        version: 'v1.0.0',
+        status: 'live',
+        url: 'https://apps.microsoft.com/detail/9N2TQQZ48D86',
+        thumb: "assets/dashboard.jpg",
+        descAr: 'أداة ويندوز خفيفة وأوفلاين بالكامل لتنظيف القرص C بأمان وتسريع الرندر عبر وضع الرندر والتركيز وكرة YZ العائمة.',
+        descEn: 'Lightweight, 100% offline Windows utility for safe Drive C: cleanup, Active Render Mode, and the floating YZ Desktop Orb.'
+      },
+      {
+        id: 'yz-in-dev',
+        nameAr: 'برامج أخرى قيد التطوير',
+        nameEn: 'More Apps in Development',
+        version: 'Soon',
+        status: 'soon',
+        url: '',
+        thumb: '',
+        descAr: 'نعمل حالياً على تطوير أدوات وإضافات جديدة لمستخدمي ويندوز وصنّاع المحتوى والمونتاج — سيتم إضافتها هنا فور جاهزيتها.',
+        descEn: 'New desktop utilities and creator plugins are currently in development and will launch right here once ready.'
+      }
+    ];
+
+    const PREVIEWS = {
+      dashboard: {
+        img: "assets/dashboard.jpg",
+        ar: 'YZ Clean PC — لوحة التحكم ووضع الرندر والتركيز',
+        en: 'YZ Clean PC — Dashboard & Active Render Mode'
+      },
+      cleaner: {
+        img: "assets/cleaner.jpg",
+        ar: 'YZ Clean PC — تنظيف الهارد C الآمن وتحليل استهلاك المساحة',
+        en: 'YZ Clean PC — Safe Drive C: Cleaner & Usage Breakdown'
+      },
+      background: {
+        img: "assets/background.jpg",
+        ar: 'YZ Clean PC — إدارة برامج الخلفية وبدء التشغيل ومراقبة الإنترنت',
+        en: 'YZ Clean PC — Background Apps, Startup & Network Monitor'
+      },
+      space: {
+        img: "assets/space.jpg",
+        ar: 'YZ Clean PC — فحص المساحة واكتشاف الملفات المكررة بدقة',
+        en: 'YZ Clean PC — Disk Space & Duplicate File Finder'
+      },
+      drives: {
+        img: "assets/drives.jpg",
+        ar: 'YZ Clean PC — فحص صحة الهاردات (SMART) وإصلاح الأقراص غير المعرفة',
+        en: 'YZ Clean PC — Drive SMART Health & Unrecognized Disk Recovery'
+      },
+      autostart: {
+        img: "assets/autostart.jpg",
+        ar: 'YZ Clean PC — التشغيل التلقائي وإعدادات كرة YZ العائمة على سطح المكتب',
+        en: 'YZ Clean PC — Auto-Start & Floating YZ Desktop Orb Settings'
+      }
+    };
+
+    const RENDER_APPS = ['Blender 4.x', 'After Effects', 'Premiere Pro', 'DaVinci Resolve'];
+    const BG_PROCESSES = [
+      { id: 'chrome', name: 'Google Chrome (14 tabs)', ramGb: 1.8, cpuPct: 12, allowed: false },
+      { id: 'discord', name: 'Discord', ramGb: 0.4, cpuPct: 6, allowed: false },
+      { id: 'spotify', name: 'Spotify', ramGb: 0.3, cpuPct: 5, allowed: false },
+      { id: 'updaters', name: 'Background Updaters & Launchers', ramGb: 0.5, cpuPct: 9, allowed: false }
+    ];
+
+    const I18N = {
+      ar: {
+        brandSub: 'أدوات لصنّاع المحتوى',
+        navApps: 'البرامج',
+        navPreview: 'معاينة YZ Clean PC',
+        navRender: 'وضع الرندر',
+        navDonate: 'ادعم الاستوديو',
+        navReviews: 'التقييمات',
+        revBadge: 'الآراء والنقد البنّاء',
+        revTitle: 'التقييمات وتعليقات المستخدمين',
+        revDesc: 'رأيك ونقدك الصريح يساعدنا نطوّر YZ Clean PC في كل تحديث. شارك تجربتك، بلّغ عن مشكلة، أو اقترح ميزة جديدة.',
+        revStoreBtn: 'قيّم على Microsoft Store ↗',
+        revAvgLabel: 'متوسط التقييم',
+        revRateLabel: 'تقييمك للبرنامج',
+        revTypeLabel: 'نوع التعليق',
+        revTypeGeneral: 'تقييم عام',
+        revTypeCritique: 'نقد / مشكلة',
+        revTypeIdea: 'اقتراح ميزة',
+        revNameLabel: 'الاسم (اختياري)',
+        revNamePlaceholder: 'اسمك أو لقبك...',
+        revCommentLabel: 'تعليقك أو نقدك',
+        revCommentPlaceholder: 'اكتب تجربتك بصراحة، أي نقد أو ملاحظة أو فكرة للتحديث الجاي...',
+        revSubmitBtn: 'نشر التعليق',
+        revSubmitting: 'جاري النشر...',
+        revFeedTitle: 'أحدث التعليقات',
+        revFilterAll: 'الكل',
+        revEmpty: 'كن أول من يشارك رأيه أو نقده حول YZ Clean PC — كل ملاحظة بتساعدنا نطوّر التحديث الجاي.',
+        revPostedOk: 'تم نشر تعليقك بنجاح — شكراً لمشاركتك!',
+        revAnon: 'مستخدم YZ',
+        revCountWord: 'تقييم',
+        starLabels: { 1: 'يحتاج تحسين (1/5)', 2: 'مقبول (2/5)', 3: 'جيد (3/5)', 4: 'جيد جداً (4/5)', 5: 'ممتاز (5/5)' },
+
+        navManage: '⚙️ إدارة الموقع',
+        navExplore: 'البرامج',
+        heroBadge: 'YZ Studio • أدوات ويندوز وإضافات لصنّاع المحتوى',
+        heroTitle: 'أدوات خفيفة وسريعة — مبنية عشان تشتغل وتبدع بدون تعطيل',
+        heroDesc: 'المنصة الرسمية لكل برامج وإضافات YZ Studio في مكان واحد؛ أدوات عملية، أوفلاين بالكامل، ومصممة للمصممين وصنّاع المحتوى بدون إعلانات أو تعقيد.',
+        ctaApps: 'استعرض البرامج',
+        ctaDonate: 'ادعم الاستوديو (Donate)',
+        trust1: '✓ أدوات أوفلاين 100% تحترم خصوصيتك',
+        trust2: '✓ مصممة لبيئة المونتاج والتصميم والـ 3D',
+        trust3: '✓ دعم عربي وإنجليزي كامل',
+        appsHeading: 'برامج YZ Studio',
+        appsSub: 'نبدأ ببرنامجنا الرئيسي YZ Clean PC، ومعاه أدوات وإضافات جديدة قيد التطوير لصنّاع المحتوى.',
+        spotlightTag: 'المنتج الرئيسي • متاح للتحميل الآن',
+        ctaStore: 'تنزيل من Microsoft Store',
+        tabDash: 'لوحة التحكم ووضع الرندر',
+        tabCleaner: 'تنظيف الهارد C',
+        tabBg: 'برامج الخلفية',
+        tabSpace: 'فحص المساحة والمكررات',
+        tabDrives: 'فحص وإصلاح الهارد',
+        tabAuto: 'التشغيل التلقائي وكرة YZ',
+        rmBadge: 'الميزة الأبرز في YZ Clean PC',
+        rmHeading: 'وضع الرندر والتركيز (Render Mode)',
+        rmSub: 'احمِ برنامج الرندر أو المونتاج اللي شغال عليه واقفل أو جمّد أي تطبيقات جانبية بتسحب رامات أو بروسيسور بضغطة زر، مع كرة YZ العائمة على سطح المكتب.',
+        rmSimLabel: 'اختر برنامج الشغل المحمي حالياً',
+        rmStatRam: 'رامات تم توفيرها',
+        rmStatCpu: 'تركيز المعالج للرندر',
+        rmStatBlocked: 'تطبيقات تم إيقافها',
+        rmProcTitle: 'البرامج الجارية على الجهاز',
+        rmProcHint: 'اضغط على أي تطبيق خلفي للسماح به أو إيقافه',
+        rmOrbTitle: 'كرة YZ العائمة (Desktop Orb)',
+        rmOrbDesc: 'تظهر بشكل أنيق وخفيف على سطح المكتب أثناء الرندر لمتابعة الحالة وتبديل الوضع فوراً.',
+        rmP1Title: 'بروفايلات جاهزة بضغطة واحدة',
+        rmP1Desc: 'بروفايلات سريعة زي Blender Only وAfter Effects + Browser وPhotoshop + Browser.',
+        rmP2Title: 'إغلاق نهائي أو تجميد مؤقت',
+        rmP2Desc: 'اختار بين إغلاق البرامج الخلفية تماماً أو تجميدها مؤقتاً مع حفظ التابات المفتوحة.',
+        rmP3Title: 'حماية كاملة لخصوصيتك',
+        rmP3Desc: 'يعمل أوفلاين 100% بدون أي اتصال خارجي ولا يمس تسجيلات دخولك أو مشاريعك.',
+        donateBadge: 'دعم اختياري • لتطوير برامج YZ Studio',
+        donateTitle: 'ادعم استمرار YZ Studio',
+        donateDesc: 'أدواتنا مجانية بالكامل وهتفضل مجانية. دعمك بأي مبلغ بيساعدنا نطور تحديثات جديدة وبرامج أكتر لصنّاع المحتوى.',
+        chooseAmount: 'اختر مبلغ الدعم أو اكتب مبلغاً مخصصاً',
+        chooseMethod: 'اختر وسيلة الدفع',
+        methodVf: 'فودافون كاش',
+        methodIntl: 'دولي / PayPal',
+        privacyLink: 'سياسة الخصوصية',
+        ownerBtn: '⚙️ إدارة المنتجات والروابط',
+        thanksTitle: 'شكراً لدعمك!',
+        closeBtn: 'إغلاق',
+        ownerTitle: 'إدارة موقع YZ Studio (للمالك)',
+        mgrProducts: 'المنتجات (products.json)',
+        mgrDonate: 'روابط الدعم (Donate)',
+        addNewTitle: '+ إضافة منتج / برنامج جديد للموقع',
+        addProdBtn: 'إضافة للموقع الآن',
+        copyJsonBtn: 'نسخ products.json للرفع على GitHub',
+        saveBtn: 'حفظ وتطبيق',
+        copyCfgBtn: 'نسخ الإعدادات',
+        copied: 'تم النسخ بنجاح',
+        savedMsg: 'تم الحفظ وتحديث الموقع',
+        presetsEgp: [
+          { val: 50, label: 'قهوة للمطور' },
+          { val: 100, label: 'داعم مميز' },
+          { val: 250, label: 'راعي التحديث' },
+          { val: 500, label: 'شريك تطوير' }
+        ],
+        presetsUsd: [
+          { val: 5, label: 'قهوة للمطور' },
+          { val: 10, label: 'داعم مميز' },
+          { val: 25, label: 'راعي التحديث' },
+          { val: 50, label: 'شريك تطوير' }
+        ]
+      },
+      en: {
+        brandSub: 'Tools for Creators',
+        navApps: 'Apps',
+        navPreview: 'YZ Clean PC',
+        navRender: 'Render Mode',
+        navDonate: 'Donate',
+        navReviews: 'Reviews',
+        revBadge: 'Feedback & Critique',
+        revTitle: 'User Reviews & Feedback',
+        revDesc: 'Honest feedback and critique help shape every YZ Clean PC update. Share your experience, report an issue, or suggest a feature.',
+        revStoreBtn: 'Rate on Microsoft Store ↗',
+        revAvgLabel: 'Average Rating',
+        revRateLabel: 'Your Rating',
+        revTypeLabel: 'Feedback Type',
+        revTypeGeneral: 'Review',
+        revTypeCritique: 'Critique / Bug',
+        revTypeIdea: 'Feature Idea',
+        revNameLabel: 'Name (Optional)',
+        revNamePlaceholder: 'Your name or handle...',
+        revCommentLabel: 'Your Comment or Critique',
+        revCommentPlaceholder: 'Share your honest thoughts, critique, or ideas for the next update...',
+        revSubmitBtn: 'Post Review',
+        revSubmitting: 'Posting...',
+        revFeedTitle: 'Recent Feedback',
+        revFilterAll: 'All',
+        revEmpty: 'Be the first to share a review or critique of YZ Clean PC — every note helps improve the next release.',
+        revPostedOk: 'Your feedback has been posted — thank you!',
+        revAnon: 'YZ User',
+        revCountWord: 'reviews',
+        starLabels: { 1: 'Needs Work (1/5)', 2: 'Fair (2/5)', 3: 'Good (3/5)', 4: 'Very Good (4/5)', 5: 'Excellent (5/5)' },
+
+        navManage: '⚙️ Site Manager',
+        navExplore: 'Apps',
+        heroBadge: 'YZ Studio • Windows Utilities & Creator Plugins',
+        heroTitle: 'Fast, lightweight tools — built so you can create without friction',
+        heroDesc: 'The official home for every YZ Studio app and plugin; practical, 100% offline utilities built for designers and creators with zero ads or bloat.',
+        ctaApps: 'Explore Apps',
+        ctaDonate: 'Support YZ Studio',
+        trust1: '✓ 100% offline & privacy-first',
+        trust2: '✓ Built for editing, design & 3D workflows',
+        trust3: '✓ Full Arabic & English support',
+        appsHeading: 'YZ Studio Apps',
+        appsSub: 'Starting with our flagship release YZ Clean PC, with more creator tools currently in development.',
+        spotlightTag: 'Flagship Release • Available Now',
+        ctaStore: 'Get from Microsoft Store',
+        tabDash: 'Dashboard & Render Mode',
+        tabCleaner: 'Drive C: Cleaner',
+        tabBg: 'Background Apps',
+        tabSpace: 'Space & Duplicates',
+        tabDrives: 'Drive Health & Repair',
+        tabAuto: 'Auto-Start & YZ Orb',
+        rmBadge: 'Signature Feature of YZ Clean PC',
+        rmHeading: 'Active Render & Focus Mode',
+        rmSub: 'Protect your active creative app and close or freeze RAM/CPU-draining background apps in one click, paired with the floating YZ Desktop Orb.',
+        rmSimLabel: 'Select your protected creative app',
+        rmStatRam: 'RAM Freed',
+        rmStatCpu: 'CPU Focus for Render',
+        rmStatBlocked: 'Background Apps Paused',
+        rmProcTitle: 'Running Desktop Processes',
+        rmProcHint: 'Click any background app to allow or block it',
+        rmOrbTitle: 'Floating YZ Desktop Orb',
+        rmOrbDesc: 'Stays unobtrusively on your desktop while rendering so you can monitor status and toggle Render Mode in 1 click.',
+        rmP1Title: 'One-Click Ready Profiles',
+        rmP1Desc: 'Instant presets like Blender Only, After Effects + Browser, and Photoshop + Browser.',
+        rmP2Title: 'Full Close or Temporary Freeze',
+        rmP2Desc: 'Choose between closing background apps or temporarily freezing them while keeping your open tabs.',
+        rmP3Title: 'Complete Privacy & Safety',
+        rmP3Desc: 'Runs 100% offline with zero telemetry and never touches your logins or active projects.',
+        donateBadge: 'Optional Support • Fueling YZ Studio',
+        donateTitle: 'Support YZ Studio',
+        donateDesc: 'Our tools are completely free and stay free. Any contribution helps fund new updates and upcoming creator tools.',
+        chooseAmount: 'Choose an amount or enter a custom value',
+        chooseMethod: 'Choose payment method',
+        methodVf: 'Vodafone Cash',
+        methodIntl: 'International / PayPal',
+        privacyLink: 'Privacy Policy',
+        ownerBtn: '⚙️ Manage Products & Links',
+        thanksTitle: 'Thank you for your support!',
+        closeBtn: 'Close',
+        ownerTitle: 'YZ Studio Site Manager',
+        mgrProducts: 'Products (products.json)',
+        mgrDonate: 'Donate Links',
+        addNewTitle: '+ Add New App / Product',
+        addProdBtn: 'Add to Site Now',
+        copyJsonBtn: 'Copy products.json for GitHub',
+        saveBtn: 'Save & Apply',
+        copyCfgBtn: 'Copy Config JSON',
+        copied: 'Copied to clipboard',
+        savedMsg: 'Saved & updated',
+        presetsEgp: [
+          { val: 50, label: 'Coffee' },
+          { val: 100, label: 'Supporter' },
+          { val: 250, label: 'Update Backer' },
+          { val: 500, label: 'Sponsor' }
+        ],
+        presetsUsd: [
+          { val: 5, label: 'Buy a Coffee' },
+          { val: 10, label: 'Supporter' },
+          { val: 25, label: 'Pro Backer' },
+          { val: 50, label: 'Sponsor' }
+        ]
+      }
+    };
+
+    const state = {
+      lang: 'ar',
+      preview: 'dashboard',
+      currency: 'EGP',
+      amount: 100,
+      method: 'instapay',
+      renderActive: true,
+      selectedRenderApp: 'Blender 4.x',
+      bgProcesses: BG_PROCESSES.map(p => ({ ...p })),
+      config: { ...DEFAULT_CONFIG }
+    };
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+      showToast(I18N[state.lang].copied);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 2400);
+    }
+
+    function renderProductsGrid() {
+      const isAr = state.lang === 'ar';
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = '';
+
+      PRODUCTS.forEach(prod => {
+        const isLive = prod.status === 'live';
+        const title = isAr ? prod.nameAr : prod.nameEn;
+        const card = document.createElement('div');
+        card.className = 'surface-card flex flex-col justify-between overflow-hidden rounded-2xl p-6 transition hover:border-zinc-700';
+
+        const thumbHtml = prod.thumb
+          ? `<img src="${prod.thumb}" alt="${title}" class="mb-5 h-52 w-full rounded-xl border border-zinc-800 object-cover" />`
+          : `<div class="mb-5 flex h-52 w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-800 bg-zinc-950/80 text-center px-6">
+               <span class="rounded-full border border-zinc-700 px-3 py-1 text-[11px] font-bold text-zinc-300">${isAr ? 'قيد التطوير' : 'In Development'}</span>
+               <span class="text-xs text-zinc-500">${isAr ? 'مشاريع جديدة من YZ Studio قريباً' : 'Upcoming releases from YZ Studio'}</span>
+             </div>`;
+
+        const actionHtml = isLive && prod.url
+          ? `<div class="mt-5 flex flex-wrap gap-2.5">
+               <a href="${prod.url}" target="_blank" rel="noopener noreferrer" class="btn-primary flex-1 rounded-xl px-4 py-2.5 text-center text-xs font-bold">${isAr ? 'تنزيل من Microsoft Store ↗' : 'Get from Microsoft Store ↗'}</a>
+               <a href="#product-detail" class="btn-outline rounded-xl px-4 py-2.5 text-xs font-semibold">${isAr ? 'معاينة الشاشات' : 'Screenshots'}</a>
+             </div>`
+          : `<div class="mt-5 flex items-center justify-between rounded-xl border border-zinc-800/80 bg-zinc-950 px-4 py-2.5 text-xs text-zinc-400">
+               <span>${isAr ? 'ترقّب الإطلاق القادم' : 'Stay tuned for upcoming tools'}</span>
+               <span class="h-2 w-2 rounded-full bg-zinc-600"></span>
+             </div>`;
+
+        card.innerHTML = `
+          <div>
+            ${thumbHtml}
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xl font-extrabold text-white">${title}</h3>
+              <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isLive ? 'badge-live' : 'border border-zinc-700 text-zinc-400'}">
+                ${isLive ? (isAr ? 'متاح الآن • ' : 'Live • ') + prod.version : (isAr ? 'قريباً' : 'Coming Soon')}
+              </span>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">${isAr ? prod.descAr : prod.descEn}</p>
+          </div>
+          ${actionHtml}`;
+        grid.appendChild(card);
+      });
+
+      const mainProd = PRODUCTS[0];
+      document.getElementById('detailTitle').textContent = isAr ? mainProd.nameAr : mainProd.nameEn;
+      document.getElementById('detailDesc').textContent = isAr ? mainProd.descAr : mainProd.descEn;
+      document.getElementById('detailDownloadBtn').href = mainProd.url;
+    }
+
+    function renderPreview() {
+      const data = PREVIEWS[state.preview];
+      document.getElementById('previewImg').src = data.img;
+      document.getElementById('previewCaption').textContent = data[state.lang];
+      document.querySelectorAll('.preview-tab').forEach(btn => {
+        const active = btn.dataset.preview === state.preview;
+        btn.classList.toggle('tab-active', active);
+        btn.classList.toggle('bg-zinc-900/60', !active);
+        btn.classList.toggle('text-zinc-300', !active);
+      });
+    }
+
+    function renderRenderMode() {
+      const isAr = state.lang === 'ar';
+      const active = state.renderActive;
+      const toggleBtn = document.getElementById('rmToggleBtn');
+      const toggleDot = document.getElementById('rmToggleDot');
+      const toggleLabel = document.getElementById('rmToggleLabel');
+      const statusPill = document.getElementById('rmStatusPill');
+      const orbBtn = document.getElementById('rmOrbBtn');
+      const orbDot = document.getElementById('rmOrbDot');
+      const orbText = document.getElementById('rmOrbText');
+
+      if (active) {
+        toggleBtn.className = 'inline-flex items-center justify-center gap-2.5 self-start rounded-xl border border-[#74C298]/50 bg-[#74C298]/15 px-5 py-3 text-sm font-bold text-[#74C298] transition hover:bg-[#74C298]/25 md:self-auto';
+        toggleDot.className = 'h-2.5 w-2.5 rounded-full bg-[#74C298] pulse-dot';
+        toggleLabel.textContent = isAr ? 'إيقاف وضع الرندر (شغّال الآن)' : 'Disable Render Mode (Active)';
+        statusPill.className = 'badge-live rounded-full px-3 py-1 text-xs font-bold';
+        statusPill.textContent = isAr ? 'وضع الرندر مفعّل • محمي' : 'Render Mode ACTIVE';
+        orbBtn.className = 'orb-ring flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-full border-2 border-[#74C298] bg-[#74C298]/10 text-center shadow-lg transition';
+        orbDot.className = 'h-2.5 w-2.5 rounded-full bg-[#74C298] pulse-dot';
+        orbText.className = 'mt-1 text-[10px] font-extrabold tracking-wide text-[#74C298]';
+        orbText.textContent = 'RENDER';
+      } else {
+        toggleBtn.className = 'btn-primary inline-flex items-center justify-center gap-2.5 self-start rounded-xl px-5 py-3 text-sm font-bold md:self-auto';
+        toggleDot.className = 'h-2.5 w-2.5 rounded-full bg-zinc-500';
+        toggleLabel.textContent = isAr ? 'تفعيل وضع الرندر (جرّب المحاكاة)' : 'Enable Render Mode (Try Demo)';
+        statusPill.className = 'rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs font-bold text-zinc-300';
+        statusPill.textContent = isAr ? 'الوضع العادي (Standby)' : 'Standby Mode';
+        orbBtn.className = 'orb-ring flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-full border-2 border-zinc-700 bg-black text-center shadow-lg transition hover:border-zinc-500';
+        orbDot.className = 'h-2.5 w-2.5 rounded-full bg-zinc-500';
+        orbText.className = 'mt-1 text-[10px] font-extrabold tracking-wide text-zinc-400';
+        orbText.textContent = 'IDLE';
+      }
+
+      const appTabs = document.getElementById('rmAppTabs');
+      appTabs.innerHTML = '';
+      RENDER_APPS.forEach(appName => {
+        const isSel = state.selectedRenderApp === appName;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = (isSel ? 'tab-active' : 'bg-zinc-950 text-zinc-300 hover:border-zinc-600') +
+          ' rounded-lg border border-zinc-800 px-3 py-1.5 text-xs font-bold transition';
+        b.textContent = appName;
+        b.addEventListener('click', () => {
+          state.selectedRenderApp = appName;
+          renderRenderMode();
+        });
+        appTabs.appendChild(b);
+      });
+
+      const blockedList = active ? state.bgProcesses.filter(p => !p.allowed) : [];
+      const freedRam = blockedList.reduce((acc, p) => acc + p.ramGb, 0);
+      const freedCpu = blockedList.reduce((acc, p) => acc + p.cpuPct, 0);
+      const cpuFocus = Math.min(98, 64 + freedCpu);
+
+      const ramEl = document.getElementById('rmRamVal');
+      const cpuEl = document.getElementById('rmCpuVal');
+      const blkEl = document.getElementById('rmBlockedVal');
+      ramEl.textContent = (freedRam > 0 ? '+' : '') + freedRam.toFixed(1) + ' GB';
+      ramEl.className = 'mt-1 text-lg font-extrabold sm:text-xl ' + (active && freedRam > 0 ? 'text-[#74C298]' : 'text-white');
+      cpuEl.textContent = cpuFocus + '%';
+      cpuEl.className = 'mt-1 text-lg font-extrabold sm:text-xl ' + (active ? 'text-[#74C298]' : 'text-white');
+      blkEl.textContent = `${blockedList.length} / ${state.bgProcesses.length}`;
+
+      const procList = document.getElementById('rmProcessList');
+      procList.innerHTML = '';
+      const heroRow = document.createElement('div');
+      heroRow.className = 'flex items-center justify-between rounded-xl border border-[#74C298]/35 bg-[#74C298]/5 px-3.5 py-2.5';
+      heroRow.innerHTML = `
+        <div class="flex items-center gap-2.5">
+          <span class="h-2 w-2 rounded-full bg-[#74C298]"></span>
+          <span class="text-xs font-bold text-white" dir="ltr">${state.selectedRenderApp}</span>
+        </div>
+        <span class="badge-live rounded-full px-2.5 py-0.5 text-[11px] font-bold">
+          ${active ? (isAr ? 'محمي • أولوية قصوى' : 'Protected • High Priority') : (isAr ? 'جاهز للحماية' : 'Ready to Protect')}
+        </span>`;
+      procList.appendChild(heroRow);
+
+      state.bgProcesses.forEach(proc => {
+        const isPaused = active && !proc.allowed;
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-start transition ' +
+          (isPaused
+            ? 'border-[#D66C6C]/30 bg-[#D66C6C]/5 hover:border-[#D66C6C]/60'
+            : 'border-zinc-800 bg-zinc-950 hover:border-zinc-600');
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="h-2 w-2 rounded-full ${isPaused ? 'bg-[#D66C6C]' : 'bg-zinc-500'}"></span>
+            <span class="text-xs font-semibold ${isPaused ? 'text-zinc-500 line-through' : 'text-zinc-200'}" dir="ltr">${proc.name}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-[11px] text-zinc-500" dir="ltr">${proc.ramGb.toFixed(1)} GB</span>
+            <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isPaused ? 'badge-rose' : (proc.allowed && active ? 'badge-live' : 'border border-zinc-700 text-zinc-400')}">
+              ${isPaused ? (isAr ? 'تم إيقافه' : 'Auto-Closed') : (proc.allowed ? (isAr ? 'مسموح له' : 'Allowed') : (isAr ? 'يعمل في الخلفية' : 'Running'))}
+            </span>
+          </div>`;
+        row.addEventListener('click', () => {
+          proc.allowed = !proc.allowed;
+          renderRenderMode();
+        });
+        procList.appendChild(row);
+      });
+    }
+
+    function toggleRenderMode() {
+      state.renderActive = !state.renderActive;
+      renderRenderMode();
+    }
+
+    function renderAmounts() {
+      const t = I18N[state.lang];
+      const list = state.currency === 'EGP' ? t.presetsEgp : t.presetsUsd;
+      const grid = document.getElementById('amountGrid');
+      grid.innerHTML = '';
+      list.forEach(item => {
+        const active = Number(state.amount) === item.val;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = (active ? 'tab-active' : 'bg-zinc-950 text-zinc-200 hover:border-zinc-600') +
+          ' rounded-xl border border-zinc-800 px-3 py-3 text-center transition';
+        btn.innerHTML = `<div class="text-base font-extrabold">${state.currency === 'USD' ? '$' + item.val : item.val + ' EGP'}</div><div class="mt-0.5 text-[11px] ${active ? 'text-zinc-700' : 'text-zinc-500'}">${item.label}</div>`;
+        btn.addEventListener('click', () => {
+          state.amount = item.val;
+          document.getElementById('customAmount').value = '';
+          renderAmounts();
+          renderPaymentPanel();
+        });
+        grid.appendChild(btn);
+      });
+      document.getElementById('customCurrLabel').textContent = state.currency;
+      document.getElementById('customAmount').placeholder = state.lang === 'ar' ? 'مبلغ آخر...' : 'Custom amount...';
+    }
+
+    function renderPaymentPanel() {
+      const panel = document.getElementById('paymentPanel');
+      const amtLabel = state.currency === 'USD' ? `$${state.amount}` : `${state.amount} EGP`;
+      const isAr = state.lang === 'ar';
+
+      if (state.method === 'instapay') {
+        panel.innerHTML = `
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div class="text-xs text-zinc-400">${isAr ? 'رقم InstaPay الرسمي' : 'Official InstaPay Number'}</div>
+              <div class="mt-1 font-mono text-base font-bold text-white" dir="ltr">${state.config.instapay}</div>
+              <div class="mt-1 text-xs text-zinc-500">${isAr ? 'المبلغ المختار: ' : 'Selected amount: '}<span class="font-bold text-zinc-200">${amtLabel}</span></div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="copyPayBtn" class="btn-primary rounded-xl px-4 py-2.5 text-xs font-bold">${isAr ? 'نسخ الرقم' : 'Copy Number'}</button>
+              <button type="button" id="confirmDonateBtn" class="btn-outline rounded-xl px-4 py-2.5 text-xs font-semibold">${isAr ? 'تم التحويل ✓' : 'I Donated ✓'}</button>
+            </div>
+          </div>`;
+        document.getElementById('copyPayBtn').addEventListener('click', () => copyText(state.config.instapay));
+        document.getElementById('confirmDonateBtn').addEventListener('click', () => openThanks(amtLabel, 'InstaPay'));
+      } else if (state.method === 'vodafone') {
+        panel.innerHTML = `
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div class="text-xs text-zinc-400">${isAr ? 'رقم فودافون كاش' : 'Vodafone Cash Number'}</div>
+              <div class="mt-1 font-mono text-base font-bold text-white" dir="ltr">${state.config.vodafone}</div>
+              <div class="mt-1 text-xs text-zinc-500">${isAr ? 'المبلغ المختار: ' : 'Selected amount: '}<span class="font-bold text-zinc-200">${amtLabel}</span></div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="copyPayBtn" class="btn-primary rounded-xl px-4 py-2.5 text-xs font-bold">${isAr ? 'نسخ الرقم' : 'Copy Number'}</button>
+              <button type="button" id="confirmDonateBtn" class="btn-outline rounded-xl px-4 py-2.5 text-xs font-semibold">${isAr ? 'تم التحويل ✓' : 'I Donated ✓'}</button>
+            </div>
+          </div>`;
+        document.getElementById('copyPayBtn').addEventListener('click', () => copyText(state.config.vodafone));
+        document.getElementById('confirmDonateBtn').addEventListener('click', () => openThanks(amtLabel, 'Vodafone Cash'));
+      } else {
+        panel.innerHTML = `
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div class="text-xs text-zinc-400">${isAr ? 'دعم دولي عبر PayPal / بطاقة بنكية' : 'International PayPal / Card Support'}</div>
+              <div class="mt-1 text-sm font-semibold text-white">${isAr ? 'المبلغ المختار: ' : 'Selected amount: '}${amtLabel}</div>
+              <div class="mt-1 text-xs text-zinc-500">${isAr ? 'هيفتحلك صفحة الدعم الرسمية في تبويب جديد.' : 'Opens the official donation checkout in a new tab.'}</div>
+            </div>
+            <a href="${state.config.donateUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-xs font-bold">
+              ${isAr ? 'افتح رابط التبرع ↗' : 'Open Donate Link ↗'}
+            </a>
+          </div>`;
+      }
+    }
+
+    function openThanks(amtLabel, methodName) {
+      const body = document.getElementById('thanksBody');
+      body.textContent = state.lang === 'ar'
+        ? `مقدرين جداً دعمك بمبلغ ${amtLabel} عبر ${methodName}. دعمك بيساعدنا نطوّر برامج وتحديثات مجانية جديدة في YZ Studio.`
+        : `We truly appreciate your ${amtLabel} support via ${methodName}. It directly helps build new free tools at YZ Studio.`;
+      const modal = document.getElementById('thanksModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderLanguage() {
+      const isAr = state.lang === 'ar';
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = isAr ? 'EN' : 'عربي';
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderProductsGrid();
+      renderPreview();
+      renderRenderMode();
+      renderAmounts();
+      renderPaymentPanel();
+      renderReviews();
+    }
+
+    // Event listeners
+    document.getElementById('langToggle').addEventListener('click', () => {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      renderLanguage();
+    });
+
+    document.querySelectorAll('.preview-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.preview = btn.dataset.preview;
+        renderPreview();
+      });
+    });
+
+    document.getElementById('rmToggleBtn').addEventListener('click', toggleRenderMode);
+    document.getElementById('rmOrbBtn').addEventListener('click', toggleRenderMode);
+
+    document.getElementById('currEgp').addEventListener('click', () => {
+      state.currency = 'EGP';
+      state.amount = 100;
+      document.getElementById('currEgp').classList.add('tab-active');
+      document.getElementById('currEgp').classList.remove('text-zinc-400');
+      document.getElementById('currUsd').classList.remove('tab-active');
+      document.getElementById('currUsd').classList.add('text-zinc-400');
+      document.getElementById('customAmount').value = '';
+      renderAmounts();
+      renderPaymentPanel();
+    });
+
+    document.getElementById('currUsd').addEventListener('click', () => {
+      state.currency = 'USD';
+      state.amount = 10;
+      document.getElementById('currUsd').classList.add('tab-active');
+      document.getElementById('currUsd').classList.remove('text-zinc-400');
+      document.getElementById('currEgp').classList.remove('tab-active');
+      document.getElementById('currEgp').classList.add('text-zinc-400');
+      document.getElementById('customAmount').value = '';
+      renderAmounts();
+      renderPaymentPanel();
+    });
+
+    document.getElementById('customAmount').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      if (v > 0) {
+        state.amount = v;
+        renderAmounts();
+        renderPaymentPanel();
+      }
+    });
+
+    document.querySelectorAll('.pay-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.method = btn.dataset.method;
+        document.querySelectorAll('.pay-tab').forEach(b => {
+          const active = b.dataset.method === state.method;
+          b.classList.toggle('tab-active', active);
+          b.classList.toggle('bg-zinc-950', !active);
+          b.classList.toggle('text-zinc-300', !active);
+        });
+        renderPaymentPanel();
+      });
+    });
+
+    document.getElementById('closeThanks').addEventListener('click', () => {
+      const modal = document.getElementById('thanksModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    
+    // ========================
+    // Community Reviews Engine
+    // ========================
+    // Optional: paste your free Google Apps Script Web App URL here to sync reviews publicly across all visitors.
+    const REVIEWS_API_URL = '';
+    const REVIEWS_STORAGE_KEY = 'yz_studio_reviews_v1';
+
+    const reviewState = {
+      rating: 5,
+      type: 'general',
+      filter: 'all',
+      items: []
+    };
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function loadLocalReviews() {
+      try {
+        const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalReviews(items) {
+      try {
+        localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(items.slice(0, 100)));
+      } catch (e) {}
+    }
+
+    async function fetchReviews() {
+      reviewState.items = loadLocalReviews();
+      renderReviews();
+      if (!REVIEWS_API_URL) return;
+      try {
+        const res = await fetch(REVIEWS_API_URL);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            reviewState.items = data;
+            saveLocalReviews(data);
+            renderReviews();
+          }
+        }
+      } catch (e) {}
+    }
+
+    function renderStarPicker() {
+      const t = I18N[state.lang];
+      document.querySelectorAll('.star-btn').forEach(btn => {
+        const val = Number(btn.dataset.star);
+        btn.classList.toggle('text-amber-400', val <= reviewState.rating);
+        btn.classList.toggle('text-zinc-700', val > reviewState.rating);
+      });
+      const labelEl = document.getElementById('starLabel');
+      if (labelEl) labelEl.textContent = t.starLabels[reviewState.rating] || '';
+    }
+
+    function renderReviews() {
+      const t = I18N[state.lang];
+      const nameInput = document.getElementById('revName');
+      const commentInput = document.getElementById('revComment');
+      if (nameInput) nameInput.placeholder = t.revNamePlaceholder;
+      if (commentInput) commentInput.placeholder = t.revCommentPlaceholder;
+      renderStarPicker();
+
+      const items = reviewState.items;
+      const avgEl = document.getElementById('revAvgScore');
+      const starsEl = document.getElementById('revAvgStars');
+      const countEl = document.getElementById('revTotalCount');
+
+      if (items.length > 0) {
+        const avg = items.reduce((s, r) => s + (Number(r.rating) || 5), 0) / items.length;
+        avgEl.textContent = avg.toFixed(1);
+        const full = Math.round(avg);
+        starsEl.textContent = '★'.repeat(full) + '☆'.repeat(5 - full);
+      } else {
+        avgEl.textContent = '—';
+        starsEl.textContent = '☆☆☆☆☆';
+      }
+      countEl.textContent = `${items.length} ${t.revCountWord}`;
+
+      const filtered = reviewState.filter === 'all'
+        ? items
+        : items.filter(r => r.type === reviewState.filter);
+
+      const listEl = document.getElementById('reviewsList');
+      if (!listEl) return;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="flex flex-col items-center justify-center rounded-xl border border-dashed border-zinc-800 bg-zinc-950/60 px-6 py-12 text-center">
+            <div class="mb-2 text-2xl text-zinc-600">💬</div>
+            <p class="max-w-sm text-xs leading-relaxed text-zinc-400">${escapeHtml(t.revEmpty)}</p>
+          </div>`;
+        return;
+      }
+
+      const typeBadgeMap = {
+        general: { text: t.revTypeGeneral, cls: 'border-zinc-700 text-zinc-300' },
+        critique: { text: t.revTypeCritique, cls: 'border-[#D66C6C]/40 bg-[#D66C6C]/10 text-[#D66C6C]' },
+        idea: { text: t.revTypeIdea, cls: 'border-[#74C298]/40 bg-[#74C298]/10 text-[#74C298]' }
+      };
+
+      listEl.innerHTML = filtered.map(r => {
+        const badge = typeBadgeMap[r.type] || typeBadgeMap.general;
+        const stars = Math.min(5, Math.max(1, Number(r.rating) || 5));
+        const starStr = '★'.repeat(stars) + '☆'.repeat(5 - stars);
+        const dateStr = r.date ? new Date(r.date).toLocaleDateString(state.lang === 'ar' ? 'ar-EG' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+        return `
+          <article class="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-white">${escapeHtml(r.name || t.revAnon)}</span>
+                <span class="rounded-full border px-2 py-0.5 text-[10px] font-semibold ${badge.cls}">${escapeHtml(badge.text)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs tracking-wider text-amber-400">${starStr}</span>
+                ${dateStr ? `<span class="text-[11px] text-zinc-500">${escapeHtml(dateStr)}</span>` : ''}
+              </div>
+            </div>
+            <p class="mt-2.5 whitespace-pre-line text-sm leading-relaxed text-zinc-300">${escapeHtml(r.comment)}</p>
+          </article>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('.star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        reviewState.rating = Number(btn.dataset.star);
+        renderStarPicker();
+      });
+    });
+
+    document.querySelectorAll('.rtype-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        reviewState.type = btn.dataset.rtype;
+        document.querySelectorAll('.rtype-btn').forEach(b => {
+          const active = b.dataset.rtype === reviewState.type;
+          b.classList.toggle('tab-active', active);
+          b.classList.toggle('bg-zinc-950', !active);
+          b.classList.toggle('text-zinc-300', !active);
+        });
+      });
+    });
+
+    document.querySelectorAll('.rfilter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        reviewState.filter = btn.dataset.rfilter;
+        document.querySelectorAll('.rfilter-btn').forEach(b => {
+          const active = b.dataset.rfilter === reviewState.filter;
+          b.classList.toggle('tab-active', active);
+          b.classList.toggle('bg-zinc-950', !active);
+          b.classList.toggle('text-zinc-400', !active);
+        });
+        renderReviews();
+      });
+    });
+
+    document.getElementById('reviewForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const t = I18N[state.lang];
+      const commentEl = document.getElementById('revComment');
+      const nameEl = document.getElementById('revName');
+      const btn = document.getElementById('revSubmitBtn');
+      const statusEl = document.getElementById('revStatus');
+      const comment = commentEl.value.trim();
+      if (!comment) return;
+
+      const entry = {
+        id: 'rev_' + Date.now(),
+        name: nameEl.value.trim() || t.revAnon,
+        rating: reviewState.rating,
+        type: reviewState.type,
+        comment,
+        date: new Date().toISOString()
+      };
+
+      btn.disabled = true;
+      btn.textContent = t.revSubmitting;
+
+      const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/youssefmohamedcom4000@gmail.com';
+      try {
+        await fetch(FORMSUBMIT_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `YZ Studio — ${entry.rating}/5 (${entry.type}) من ${entry.name}`,
+            _captcha: 'false',
+            _template: 'table',
+            App: 'YZ Clean PC',
+            Name: entry.name,
+            Rating: `${entry.rating} / 5`,
+            Category: entry.type,
+            Comment: entry.comment,
+            Date: entry.date
+          })
+        });
+      } catch (err) {}
+
+      if (REVIEWS_API_URL) {
+        try {
+          await fetch(REVIEWS_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(entry)
+          });
+        } catch (err) {}
+      }
+
+      reviewState.items.unshift(entry);
+      saveLocalReviews(reviewState.items);
+      commentEl.value = '';
+      nameEl.value = '';
+      btn.disabled = false;
+      btn.textContent = t.revSubmitBtn;
+
+      statusEl.textContent = t.revPostedOk;
+      statusEl.classList.remove('hidden');
+      setTimeout(() => statusEl.classList.add('hidden'), 3500);
+      renderReviews();
+    });
+
+    // Init
+    renderLanguage();
+    fetchReviews();
+  </script>
+</body>
+</html>
