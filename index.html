@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<html lang="en" dir="ltr" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -118,10 +118,17 @@
 
       <!-- Actions -->
       <div class="flex items-center gap-2.5">
-        <button id="langToggleBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-200 transition hover:border-white/20 hover:bg-zinc-800">
-          <i data-lucide="globe" class="h-3.5 w-3.5 text-zinc-400"></i>
-          <span id="langToggleLabel">English</span>
-        </button>
+        <div class="relative inline-flex items-center rounded-lg border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-200 transition hover:border-white/20 hover:bg-zinc-800">
+          <i data-lucide="globe" class="h-3.5 w-3.5 shrink-0 text-zinc-400"></i>
+          <select id="langSelect" aria-label="Select Language" class="cursor-pointer bg-transparent ps-1.5 pe-1 text-xs font-semibold text-zinc-200 focus:outline-none">
+            <option value="ar" class="bg-zinc-900 text-zinc-100">العربية</option>
+            <option value="en" class="bg-zinc-900 text-zinc-100" selected>English</option>
+            <option value="es" class="bg-zinc-900 text-zinc-100">Español</option>
+            <option value="fr" class="bg-zinc-900 text-zinc-100">Français</option>
+            <option value="de" class="bg-zinc-900 text-zinc-100">Deutsch</option>
+            <option value="zh" class="bg-zinc-900 text-zinc-100">中文</option>
+          </select>
+        </div>
         <a href="#products" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 px-3.5 py-1.5 text-xs font-bold text-zinc-950 transition hover:bg-white" data-i18n="navCta">
           تصفّح الأدوات
         </a>
@@ -162,13 +169,13 @@
           </p>
 
           <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a href="#products" class="inline-flex items-center gap-2 rounded-xl bg-zinc-100 px-6 py-3 text-sm font-bold text-zinc-950 transition hover:bg-white">
-              <span data-i18n="heroPrimaryBtn">استكشف جميع التطبيقات</span>
-              <i data-lucide="arrow-down" class="h-4 w-4"></i>
+            <a href="https://apps.microsoft.com/detail/9P0ZQXW4R8QB" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-zinc-100 px-6 py-3 text-sm font-bold text-zinc-950 transition hover:bg-white">
+              <i data-lucide="video" class="h-4 w-4"></i>
+              <span data-i18n="heroSecondaryBtn">تحميل YZ Capture</span>
             </a>
-            <a href="https://apps.microsoft.com/detail/9N2TQQZ48D86" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-zinc-900/80 px-6 py-3 text-sm font-semibold text-zinc-200 transition hover:border-white/30 hover:bg-zinc-800">
-              <i data-lucide="download" class="h-4 w-4 text-zinc-400"></i>
-              <span data-i18n="heroSecondaryBtn">تحميل YZ Clean PC مجاناً</span>
+            <a href="#products" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-zinc-900/80 px-6 py-3 text-sm font-semibold text-zinc-200 transition hover:border-white/30 hover:bg-zinc-800">
+              <span data-i18n="heroPrimaryBtn">استكشف جميع التطبيقات</span>
+              <i data-lucide="arrow-down" class="h-4 w-4 text-zinc-400"></i>
             </a>
           </div>
 
@@ -245,7 +252,7 @@
         <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500" data-i18n="principlesEyebrow">لماذا YZ Studio؟</span>
         <h2 class="mt-1.5 text-2xl font-extrabold text-zinc-100 sm:text-3xl" data-i18n="principlesTitle">نموذج واضح: أدوات مجانية قوية، وتطبيقات احترافية على المتجر الرسمي</h2>
         <p class="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base" data-i18n="principlesSub">
-          لا نعتمد على التبرعات ولا الإعلانات المزعجة. نصنع أدوات يومية مجانية تفيدك فعلاً، وتطبيقات متخصصة متاحة عبر Microsoft Store بتجربة آمنة وموثّقة.
+          بدون إعلانات مزعجة أو اشتراكات خفية. نصنع أدوات يومية مجانية تفيدك فعلاً، وتطبيقات متخصصة متاحة عبر Microsoft Store بتجربة آمنة وموثّقة.
         </p>
       </div>
 
@@ -297,14 +304,14 @@
             </div>
 
             <div class="space-y-3">
-              <a href="https://apps.microsoft.com/detail/9N2TQQZ48D86" target="_blank" rel="noopener noreferrer" class="card-surface flex items-center justify-between rounded-xl px-4 py-3.5 transition hover:bg-zinc-900">
+              <a href="https://apps.microsoft.com/detail/9P0ZQXW4R8QB" target="_blank" rel="noopener noreferrer" class="card-surface flex items-center justify-between rounded-xl px-4 py-3.5 transition hover:bg-zinc-900">
                 <div class="flex items-center gap-3">
                   <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 text-amber-400">
                     <i data-lucide="star" class="h-4 w-4"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-zinc-100" data-i18n="rateCleanTitle">قيّم YZ Clean PC على المتجر</div>
-                    <div class="text-xs text-zinc-400">Microsoft Store — 9N2TQQZ48D86</div>
+                    <div class="text-sm font-bold text-zinc-100" data-i18n="rateCleanTitle">قيّم YZ Capture على المتجر</div>
+                    <div class="text-xs text-zinc-400">Microsoft Store — 9P0ZQXW4R8QB</div>
                   </div>
                 </div>
                 <i data-lucide="external-link" class="h-4 w-4 text-zinc-500"></i>
@@ -348,9 +355,9 @@
                 <div>
                   <label for="fbProduct" class="mb-1.5 block text-xs font-semibold text-zinc-300" data-i18n="formProductLabel">البرنامج</label>
                   <select id="fbProduct" class="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 focus:border-zinc-400 focus:outline-none">
+                    <option value="YZ Capture">YZ Capture</option>
                     <option value="YZ Clean PC">YZ Clean PC</option>
                     <option value="YZ Type Keyboard">YZ Type Keyboard</option>
-                    <option value="YZ Capture">YZ Capture</option>
                     <option value="YZ Curves">YZ Curves</option>
                   </select>
                 </div>
@@ -386,6 +393,45 @@
               </div>
             </form>
           </div>
+        </div>
+      </div>
+    </section>
+    <!-- Compact Support / Donate Strip -->
+    <section id="support" class="border-t border-white/10 bg-[#0B0B0E]">
+      <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3.5 px-4 py-5 sm:px-6 lg:flex-row lg:items-center">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-400">
+            <i data-lucide="heart" class="h-3.5 w-3.5"></i>
+          </span>
+          <div>
+            <div class="text-xs font-bold text-zinc-200" data-i18n="supportTitle">دعم اختياري لتطوير الأدوات</div>
+            <div class="text-[11px] text-zinc-500" data-i18n="supportSub">لو أفادتك برامجنا وحابب تدعم استمرار التحديثات</div>
+          </div>
+        </div>
+
+        <div class="flex w-full flex-wrap items-center gap-2.5 lg:w-auto">
+          <!-- PayPal -->
+          <div class="flex flex-1 items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-zinc-900/70 px-3 py-2 sm:flex-initial">
+            <div class="flex min-w-0 items-center gap-2">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-sky-500/10 text-sky-400">
+                <i data-lucide="credit-card" class="h-3.5 w-3.5"></i>
+              </span>
+              <div class="min-w-0 leading-tight">
+                <div class="text-[11px] font-bold text-zinc-200">PayPal</div>
+                <div class="truncate font-mono text-[11px] text-zinc-400" dir="ltr">youssefmohamedcom4000@gmail.com</div>
+              </div>
+            </div>
+            <div class="flex shrink-0 items-center gap-1">
+              <button id="copyPaypalBtn" type="button" class="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-zinc-800/80 px-2 py-1 text-[11px] font-semibold text-zinc-200 transition hover:bg-zinc-700" title="Copy PayPal email">
+                <i data-lucide="copy" class="h-3 w-3"></i>
+                <span data-i18n="supportCopy">نسخ</span>
+              </button>
+              <a href="https://www.paypal.com/myaccount/transfer/homepage" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg border border-white/10 bg-zinc-800/80 p-1.5 text-zinc-300 transition hover:bg-zinc-700 hover:text-white" title="PayPal" aria-label="PayPal">
+                <i data-lucide="external-link" class="h-3 w-3"></i>
+              </a>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -455,9 +501,9 @@
   <script>
     (function () {
       const state = {
-        lang: 'ar',
+        lang: 'en',
         filter: 'all',
-        activeProductId: 'yz-clean-pc',
+        activeProductId: 'yz-capture',
         showcaseTab: 'gallery',
         activeShotIdx: 0,
         // Interactive demo states
@@ -484,7 +530,7 @@
           heroTitle: 'أدوات سطح مكتب خفيفة ومصممة للشغل الفعلي',
           heroDesc: 'نطوّر في YZ Studio تطبيقات ويندوز وإضافات لصنّاع المحتوى والمصممين تعمل بكفاءة محلياً على جهازك — أدوات مجانية بالكامل للجميع، وتطبيقات احترافية متاحة مباشرة عبر Microsoft Store.',
           heroPrimaryBtn: 'استكشف جميع التطبيقات',
-          heroSecondaryBtn: 'تحميل YZ Clean PC مجاناً',
+          heroSecondaryBtn: 'تحميل YZ Capture',
           statApps: 'منتجات متخصصة',
           statOffline: 'تعمل أوفلاين بالكامل',
           statAds: 'إعلانات أو اشتراكات خفية',
@@ -498,7 +544,7 @@
           showcaseTitle: 'جرّب واجهة وفكرة كل أداة قبل التحميل',
           principlesEyebrow: 'لماذا YZ Studio؟',
           principlesTitle: 'نموذج واضح: أدوات مجانية قوية، وتطبيقات احترافية على المتجر الرسمي',
-          principlesSub: 'لا نعتمد على التبرعات ولا الإعلانات المزعجة. نصنع أدوات يومية مجانية تفيدك فعلاً، وتطبيقات متخصصة متاحة عبر Microsoft Store بتجربة آمنة وموثّقة.',
+          principlesSub: 'بدون إعلانات مزعجة أو اشتراكات خفية. نصنع أدوات يومية مجانية تفيدك فعلاً، وتطبيقات متخصصة متاحة عبر Microsoft Store بتجربة آمنة وموثّقة.',
           p1Title: 'خصوصية 100% وأوفلاين',
           p1Desc: 'كل برامجنا تعمل محلياً على جهازك بدون إرسال ملفاتك أو بيانات استخدامك لأي سيرفر خارجي.',
           p2Title: 'مصممة لصنّاع المحتوى',
@@ -508,7 +554,7 @@
           fbEyebrow: 'رأيك يصنع التحديث القادم',
           fbTitle: 'جربت أحد التطبيقات؟ شاركنا تقييمك أو اقتراحك',
           fbDesc: 'أفضل طريقة تساعد بها في تطوير أدوات YZ Studio هي تقييم التطبيق على Microsoft Store أو إرسال اقتراح ميزة جديدة أو إبلاغ عن أي مشكلة تقنية.',
-          rateCleanTitle: 'قيّم YZ Clean PC على المتجر',
+          rateCleanTitle: 'قيّم YZ Capture على المتجر',
           rateTypeTitle: 'تحميل إضافة YZ Curves مجاناً',
           directMailTitle: 'التواصل المباشر مع المطور',
           formTitle: 'أرسل ملاحظة أو اقتراح ميزة',
@@ -533,6 +579,24 @@
           copiedToast: 'تم نسخ نص الرسالة بنجاح',
           openedMailToast: 'تم تجهيز رسالة البريد الإلكتروني',
           emptyMsgToast: 'اكتب رسالتك أولاً',
+          supportTitle: 'دعم اختياري لتطوير الأدوات',
+          supportSub: 'لو أفادتك برامجنا وحابب تدعم استمرار التحديثات',
+          supportWalletLabel: 'انستا باي • فودافون كاش',
+          supportCopy: 'نسخ',
+          copiedPaypalToast: 'تم نسخ إيميل PayPal بنجاح',
+          copiedWalletToast: 'تم نسخ رقم انستا باي / فودافون كاش بنجاح',
+          pageTitle: 'YZ Studio — أدوات ويندوز وصنّاع المحتوى',
+          shotsUnit: 'صور',
+          copyLinkBtn: 'نسخ الرابط',
+          copiedLinkPrefix: 'تم نسخ رابط',
+          comingSoonToastSuffix: 'سيتوفر للتحميل قريباً على Microsoft Store',
+          realShotsTitle: 'لقطات حقيقية من',
+          realShotsSub: 'اضغط على الصورة للتكبير أو بدّل بين اللقطات بالأسفل',
+          tabShots: 'صور البرنامج',
+          tabDemo: 'محاكاة تفاعلية',
+          zoomLabel: 'تكبير',
+          defaultUser: 'مستخدم',
+          privacyHtml: '<p>جميع تطبيقات وإضافات YZ Studio (بما في ذلك YZ Clean PC وYZ Type Keyboard وYZ Capture وYZ Curves) مصممة للعمل محلياً على جهازك بالكامل (100% Offline).</p><p>لا نقوم بجمع أو تخزين أو مشاركة أي بيانات شخصية أو ملفات أو تسجيلات شاشة أو سجل كتابة مع أي جهات خارجية. إعداداتك تبقى محفوظة على جهازك فقط.</p><p>للاستفسارات الخاصة بالخصوصية أو الدعم الفني: <span dir="ltr" class="font-mono text-zinc-100">youssefmohamedcom4000@gmail.com</span></p>',
         },
         en: {
           brandSub: 'Windows & Creator Tools',
@@ -545,7 +609,7 @@
           heroTitle: 'Lightweight desktop tools built for real creative work',
           heroDesc: 'At YZ Studio, we build focused offline Windows utilities and extensions for designers and content creators — free essentials for everyone and pro desktop apps on Microsoft Store.',
           heroPrimaryBtn: 'Explore All Apps',
-          heroSecondaryBtn: 'Get YZ Clean PC Free',
+          heroSecondaryBtn: 'Get YZ Capture',
           statApps: 'Focused Products',
           statOffline: 'Fully Offline',
           statAds: 'Ads or Hidden Fees',
@@ -559,7 +623,7 @@
           showcaseTitle: 'Try the workflow of each app before downloading',
           principlesEyebrow: 'Why YZ Studio?',
           principlesTitle: 'A clear model: strong free tools and official Microsoft Store apps',
-          principlesSub: 'No donation banners and no intrusive ads. We ship genuinely useful free utilities alongside specialized desktop apps distributed cleanly through Microsoft Store.',
+          principlesSub: 'Zero intrusive ads and zero hidden fees. We ship genuinely useful free utilities alongside specialized desktop apps distributed cleanly through Microsoft Store.',
           p1Title: '100% Offline & Private',
           p1Desc: 'Every app runs locally on your machine without uploading your files, recordings, or activity to external servers.',
           p2Title: 'Built for Creators',
@@ -569,7 +633,7 @@
           fbEyebrow: 'Your Feedback Shapes vNext',
           fbTitle: 'Tried one of our apps? Share a rating or feature idea',
           fbDesc: 'The best way to support YZ Studio is leaving an honest review on Microsoft Store, requesting a feature, or reporting any bug.',
-          rateCleanTitle: 'Rate YZ Clean PC on Store',
+          rateCleanTitle: 'Rate YZ Capture on Store',
           rateTypeTitle: 'Download YZ Curves Free',
           directMailTitle: 'Contact the Developer',
           formTitle: 'Send Feedback or a Feature Request',
@@ -594,6 +658,340 @@
           copiedToast: 'Message copied to clipboard',
           openedMailToast: 'Email draft opened',
           emptyMsgToast: 'Please write a message first',
+          supportTitle: 'Optional Support',
+          supportSub: 'Enjoying the tools? Optional support helps keep updates going',
+          supportWalletLabel: 'InstaPay • Vodafone Cash',
+          supportCopy: 'Copy',
+          copiedPaypalToast: 'PayPal email copied to clipboard',
+          copiedWalletToast: 'InstaPay / Vodafone Cash number copied',
+          pageTitle: 'YZ Studio — Windows & Creator Tools',
+          shotsUnit: 'shots',
+          copyLinkBtn: 'Copy Link',
+          copiedLinkPrefix: 'Copied link for',
+          comingSoonToastSuffix: 'is coming soon to Microsoft Store',
+          realShotsTitle: 'Real Screenshots —',
+          realShotsSub: 'Click the image to zoom fullscreen or switch shots below',
+          tabShots: 'Screenshots',
+          tabDemo: 'Live Demo',
+          zoomLabel: 'Zoom',
+          defaultUser: 'User',
+          privacyHtml: '<p>All YZ Studio applications and extensions (including YZ Clean PC, YZ Type Keyboard, YZ Capture, and YZ Curves) are engineered to run 100% offline locally on your device.</p><p>We do not collect, store, transmit, or share personal data, screen recordings, keystrokes, or files with third parties. Your preferences remain on your machine.</p><p>For privacy or support inquiries: <span class="font-mono text-zinc-100">youssefmohamedcom4000@gmail.com</span></p>',
+        },
+        es: {
+          brandSub: 'Herramientas para Windows y Creadores',
+          navProducts: 'Aplicaciones',
+          navShowcase: 'Vista Interactiva',
+          navPrinciples: 'Filosofía',
+          navFeedback: 'Comentarios',
+          navCta: 'Ver Apps',
+          heroBadge: 'Apps de Windows y extensiones creativas — sin anuncios ni rastreo',
+          heroTitle: 'Herramientas ligeras de escritorio hechas para trabajo creativo real',
+          heroDesc: 'En YZ Studio creamos utilidades offline rápidas para Windows y extensiones para diseñadores y creadores — herramientas gratuitas para todos y apps profesionales en Microsoft Store.',
+          heroPrimaryBtn: 'Explorar Todas las Apps',
+          heroSecondaryBtn: 'Obtener YZ Capture',
+          statApps: 'Productos Enfocados',
+          statOffline: '100% Sin Conexión',
+          statAds: 'Anuncios ni Tarifas Ocultas',
+          statPlatform: 'Windows y After Effects',
+          catalogEyebrow: 'Productos de YZ Studio',
+          catalogTitle: 'Elige la herramienta ideal para tu flujo de trabajo',
+          filterAll: 'Todos (4)',
+          filterFree: 'Gratis (2)',
+          filterStore: 'Microsoft Store (3)',
+          showcaseEyebrow: 'Vista Previa Interactiva',
+          showcaseTitle: 'Prueba el flujo de cada app antes de descargarla',
+          principlesEyebrow: '¿Por qué YZ Studio?',
+          principlesTitle: 'Un modelo claro: herramientas gratuitas potentes y apps oficiales en Microsoft Store',
+          principlesSub: 'Cero anuncios intrusivos y cero cargos ocultos. Creamos utilidades gratuitas realmente útiles junto con apps especializadas distribuidas de forma segura en Microsoft Store.',
+          p1Title: '100% Offline y Privado',
+          p1Desc: 'Cada app funciona localmente en tu PC sin subir tus archivos, grabaciones ni actividad a servidores externos.',
+          p2Title: 'Hecho para Creadores',
+          p2Desc: 'Diseñado desde flujos diarios reales en After Effects, Blender y Premiere con interfaces limpias y sin distracciones.',
+          p3Title: 'Distribución Oficial',
+          p3Desc: 'Paquetes oficiales en Microsoft Store con instalación limpia en un clic, desinstalación segura y actualizaciones automáticas.',
+          fbEyebrow: 'Tu Opinión Define la Próxima Versión',
+          fbTitle: '¿Probaste alguna app? Comparte tu reseña o sugerencia',
+          fbDesc: 'La mejor forma de apoyar a YZ Studio es dejar una reseña honesta en Microsoft Store, sugerir una función o reportar un error.',
+          rateCleanTitle: 'Califica YZ Capture en la Tienda',
+          rateTypeTitle: 'Descarga YZ Curves Gratis',
+          directMailTitle: 'Contactar al Desarrollador',
+          formTitle: 'Enviar Comentarios o Sugerencia',
+          formSub: 'Elige una app y escribe tu mensaje — abre tu correo directamente o copia el texto.',
+          formProductLabel: 'Producto',
+          formTypeLabel: 'Tipo de Mensaje',
+          optFeature: 'Sugerencia de Función',
+          optReview: 'Reseña y Experiencia',
+          optBug: 'Reporte de Error',
+          formNameLabel: 'Nombre (Opcional)',
+          formNamePh: 'Tu nombre o usuario',
+          formMsgLabel: 'Mensaje',
+          formMsgPh: 'Comparte tu opinión o la función que te gustaría ver...',
+          formSubmit: 'Enviar por Correo',
+          formCopy: 'Copiar Mensaje',
+          footerCopy: '© 2026 Youssef AlNaruzi. Todos los derechos reservados.',
+          footerPrivacy: 'Política de Privacidad',
+          footerContact: 'Contacto',
+          privacyTitle: 'Política de Privacidad — YZ Studio',
+          privacyClose: 'Cerrar',
+          inspectBtn: 'Vista Interactiva',
+          copiedToast: 'Mensaje copiado al portapapeles',
+          openedMailToast: 'Borrador de correo abierto',
+          emptyMsgToast: 'Por favor escribe un mensaje primero',
+          supportTitle: 'Apoyo Opcional',
+          supportSub: '¿Te gustan las herramientas? Tu apoyo opcional ayuda a seguir actualizándolas',
+          supportWalletLabel: 'InstaPay • Vodafone Cash',
+          supportCopy: 'Copiar',
+          copiedPaypalToast: 'Correo de PayPal copiado',
+          copiedWalletToast: 'Número de InstaPay / Vodafone Cash copiado',
+          pageTitle: 'YZ Studio — Herramientas para Windows y Creadores',
+          shotsUnit: 'capturas',
+          copyLinkBtn: 'Copiar Enlace',
+          copiedLinkPrefix: 'Enlace copiado para',
+          comingSoonToastSuffix: 'estará disponible pronto en Microsoft Store',
+          realShotsTitle: 'Capturas Reales —',
+          realShotsSub: 'Haz clic en la imagen para ampliar o cambia de captura abajo',
+          tabShots: 'Capturas',
+          tabDemo: 'Demo en Vivo',
+          zoomLabel: 'Ampliar',
+          defaultUser: 'Usuario',
+          privacyHtml: '<p>Todas las aplicaciones y extensiones de YZ Studio (YZ Clean PC, YZ Type Keyboard, YZ Capture y YZ Curves) funcionan 100% sin conexión en tu equipo.</p><p>No recopilamos, almacenamos ni compartimos datos personales, grabaciones de pantalla, pulsaciones de teclas ni archivos con terceros.</p><p>Consultas de privacidad o soporte: <span class="font-mono text-zinc-100">youssefmohamedcom4000@gmail.com</span></p>',
+        },
+        fr: {
+          brandSub: 'Outils Windows & Créateurs',
+          navProducts: 'Applications',
+          navShowcase: 'Aperçu Interactif',
+          navPrinciples: 'Philosophie',
+          navFeedback: 'Avis & Contact',
+          navCta: 'Voir les Apps',
+          heroBadge: 'Applications Windows et extensions créatives — sans pub ni suivi',
+          heroTitle: 'Des outils de bureau légers conçus pour le vrai travail créatif',
+          heroDesc: 'Chez YZ Studio, nous créons des utilitaires Windows hors ligne et des extensions pour créateurs — des outils gratuits pour tous et des apps pro sur le Microsoft Store.',
+          heroPrimaryBtn: 'Explorer Toutes les Apps',
+          heroSecondaryBtn: 'Obtenir YZ Capture',
+          statApps: 'Produits Ciblés',
+          statOffline: '100% Hors Ligne',
+          statAds: 'Pubs ou Frais Cachés',
+          statPlatform: 'Windows & After Effects',
+          catalogEyebrow: 'Produits YZ Studio',
+          catalogTitle: 'Choisissez le bon outil pour votre flux de travail',
+          filterAll: 'Tous (4)',
+          filterFree: 'Gratuit (2)',
+          filterStore: 'Microsoft Store (3)',
+          showcaseEyebrow: 'Aperçu Interactif en Direct',
+          showcaseTitle: 'Testez le fonctionnement de chaque outil avant de télécharger',
+          principlesEyebrow: 'Pourquoi YZ Studio ?',
+          principlesTitle: 'Un modèle clair : des outils gratuits solides et des apps officielles sur le Store',
+          principlesSub: 'Zéro publicité intrusive et zéro frais cachés. Nous publions des utilitaires gratuits vraiment utiles ainsi que des applications spécialisées sur le Microsoft Store.',
+          p1Title: '100% Hors Ligne & Privé',
+          p1Desc: 'Chaque application tourne localement sur votre PC sans jamais envoyer vos fichiers, enregistrements ou données à un serveur.',
+          p2Title: 'Conçu pour les Créateurs',
+          p2Desc: 'Pensé à partir de vrais flux sur After Effects, Blender et Premiere avec des interfaces calmes et sans distraction.',
+          p3Title: 'Distribution Officielle',
+          p3Desc: 'Applications officielles sur le Microsoft Store avec installation propre en un clic et mises à jour automatiques.',
+          fbEyebrow: 'Vos Retours Façonnent la Suite',
+          fbTitle: 'Vous avez testé une app ? Partagez votre avis ou une idée',
+          fbDesc: 'La meilleure façon de soutenir YZ Studio est de laisser un avis sur le Microsoft Store, proposer une fonctionnalité ou signaler un bug.',
+          rateCleanTitle: 'Noter YZ Capture sur le Store',
+          rateTypeTitle: 'Télécharger YZ Curves Gratuitement',
+          directMailTitle: 'Contacter le Développeur',
+          formTitle: 'Envoyer un Avis ou une Idée',
+          formSub: 'Choisissez une app et écrivez votre note — ouvrez votre messagerie ou copiez le texte.',
+          formProductLabel: 'Produit',
+          formTypeLabel: 'Type de Message',
+          optFeature: 'Suggestion de Fonctionnalité',
+          optReview: 'Avis & Expérience',
+          optBug: 'Signalement de Bug',
+          formNameLabel: 'Nom (Optionnel)',
+          formNamePh: 'Votre nom ou pseudo',
+          formMsgLabel: 'Message',
+          formMsgPh: 'Partagez votre avis ou la fonctionnalité souhaitée...',
+          formSubmit: 'Envoyer par E-mail',
+          formCopy: 'Copier le Message',
+          footerCopy: '© 2026 Youssef AlNaruzi. Tous droits réservés.',
+          footerPrivacy: 'Confidentialité',
+          footerContact: 'Contact',
+          privacyTitle: 'Politique de Confidentialité — YZ Studio',
+          privacyClose: 'Fermer',
+          inspectBtn: 'Aperçu Interactif',
+          copiedToast: 'Message copié dans le presse-papiers',
+          openedMailToast: 'Brouillon d’e-mail ouvert',
+          emptyMsgToast: 'Veuillez d’abord écrire un message',
+          supportTitle: 'Soutien Optionnel',
+          supportSub: 'Vous appréciez nos outils ? Un soutien optionnel aide à financer les mises à jour',
+          supportWalletLabel: 'InstaPay • Vodafone Cash',
+          supportCopy: 'Copier',
+          copiedPaypalToast: 'E-mail PayPal copié',
+          copiedWalletToast: 'Numéro InstaPay / Vodafone Cash copié',
+          pageTitle: 'YZ Studio — Outils Windows & Créateurs',
+          shotsUnit: 'captures',
+          copyLinkBtn: 'Copier le Lien',
+          copiedLinkPrefix: 'Lien copié pour',
+          comingSoonToastSuffix: 'arrive bientôt sur le Microsoft Store',
+          realShotsTitle: 'Captures Réelles —',
+          realShotsSub: 'Cliquez sur l’image pour agrandir ou changez de capture ci-dessous',
+          tabShots: 'Captures',
+          tabDemo: 'Démo Interactive',
+          zoomLabel: 'Agrandir',
+          defaultUser: 'Utilisateur',
+          privacyHtml: '<p>Toutes les applications et extensions YZ Studio (YZ Clean PC, YZ Type Keyboard, YZ Capture et YZ Curves) fonctionnent 100% hors ligne sur votre appareil.</p><p>Nous ne collectons, ne stockons ni ne partageons aucune donnée personnelle, capture d’écran, frappe clavier ou fichier avec des tiers.</p><p>Confidentialité ou support : <span class="font-mono text-zinc-100">youssefmohamedcom4000@gmail.com</span></p>',
+        },
+        de: {
+          brandSub: 'Windows- & Creator-Tools',
+          navProducts: 'Apps',
+          navShowcase: 'Interaktive Vorschau',
+          navPrinciples: 'Philosophie',
+          navFeedback: 'Feedback',
+          navCta: 'Apps ansehen',
+          heroBadge: 'Windows-Apps & kreative Erweiterungen — werbefrei, ohne Tracking',
+          heroTitle: 'Leichtgewichtige Desktop-Tools für echte kreative Arbeit',
+          heroDesc: 'Bei YZ Studio entwickeln wir fokussierte Offline-Tools für Windows und Erweiterungen für Designer und Creator — kostenlose Helfer für alle und Pro-Apps im Microsoft Store.',
+          heroPrimaryBtn: 'Alle Apps entdecken',
+          heroSecondaryBtn: 'YZ Capture holen',
+          statApps: 'Fokussierte Produkte',
+          statOffline: '100% Offline',
+          statAds: 'Werbung oder versteckte Kosten',
+          statPlatform: 'Windows & After Effects',
+          catalogEyebrow: 'YZ Studio Produkte',
+          catalogTitle: 'Wähle das passende Tool für deinen Workflow',
+          filterAll: 'Alle (4)',
+          filterFree: 'Kostenlos (2)',
+          filterStore: 'Microsoft Store (3)',
+          showcaseEyebrow: 'Interaktive Live-Vorschau',
+          showcaseTitle: 'Teste jede App direkt vor dem Download',
+          principlesEyebrow: 'Warum YZ Studio?',
+          principlesTitle: 'Ein klares Modell: starke Gratis-Tools & offizielle Microsoft Store Apps',
+          principlesSub: 'Keine störende Werbung und keine versteckten Gebühren. Wir liefern wirklich nützliche kostenlose Tools sowie spezialisierte Desktop-Apps über den Microsoft Store.',
+          p1Title: '100% Offline & Privat',
+          p1Desc: 'Jede App läuft lokal auf deinem PC, ohne Dateien, Aufnahmen oder Nutzungsdaten an externe Server zu senden.',
+          p2Title: 'Für Creator entwickelt',
+          p2Desc: 'Entstanden aus echtem Alltag mit After Effects, Blender und Premiere — ruhig, klar und ablenkungsfrei.',
+          p3Title: 'Offizielle Store-Pakete',
+          p3Desc: 'Offizielle Microsoft Store Apps mit sauberer 1-Klick-Installation, sicherer Deinstallation und automatischen Updates.',
+          fbEyebrow: 'Dein Feedback formt das nächste Update',
+          fbTitle: 'Eine App getestet? Teile deine Bewertung oder Idee',
+          fbDesc: 'Am besten unterstützt du YZ Studio mit einer ehrlichen Bewertung im Microsoft Store, einem Feature-Wunsch oder einem Bug-Report.',
+          rateCleanTitle: 'YZ Capture im Store bewerten',
+          rateTypeTitle: 'YZ Curves kostenlos laden',
+          directMailTitle: 'Entwickler kontaktieren',
+          formTitle: 'Feedback oder Feature-Wunsch senden',
+          formSub: 'Wähle eine App und schreibe deine Nachricht — direkt per E-Mail öffnen oder kopieren.',
+          formProductLabel: 'Produkt',
+          formTypeLabel: 'Nachrichtentyp',
+          optFeature: 'Feature-Wunsch',
+          optReview: 'Bewertung & Erfahrung',
+          optBug: 'Fehler melden',
+          formNameLabel: 'Name (Optional)',
+          formNamePh: 'Dein Name oder Handle',
+          formMsgLabel: 'Nachricht',
+          formMsgPh: 'Teile deine Meinung oder gewünschte Funktionen...',
+          formSubmit: 'Per E-Mail senden',
+          formCopy: 'Text kopieren',
+          footerCopy: '© 2026 Youssef AlNaruzi. Alle Rechte vorbehalten.',
+          footerPrivacy: 'Datenschutz',
+          footerContact: 'Kontakt',
+          privacyTitle: 'Datenschutzerklärung — YZ Studio',
+          privacyClose: 'Schließen',
+          inspectBtn: 'Interaktive Vorschau',
+          copiedToast: 'Nachricht in die Zwischenablage kopiert',
+          openedMailToast: 'E-Mail-Entwurf geöffnet',
+          emptyMsgToast: 'Bitte schreibe zuerst eine Nachricht',
+          supportTitle: 'Optionale Unterstützung',
+          supportSub: 'Gefallen dir die Tools? Optionale Unterstützung hilft bei weiteren Updates',
+          supportWalletLabel: 'InstaPay • Vodafone Cash',
+          supportCopy: 'Kopieren',
+          copiedPaypalToast: 'PayPal-E-Mail kopiert',
+          copiedWalletToast: 'InstaPay / Vodafone Cash Nummer kopiert',
+          pageTitle: 'YZ Studio — Windows- & Creator-Tools',
+          shotsUnit: 'Bilder',
+          copyLinkBtn: 'Link kopieren',
+          copiedLinkPrefix: 'Link kopiert für',
+          comingSoonToastSuffix: 'erscheint bald im Microsoft Store',
+          realShotsTitle: 'Echte Screenshots —',
+          realShotsSub: 'Zum Vergrößern klicken oder unten weitere Ansichten wählen',
+          tabShots: 'Screenshots',
+          tabDemo: 'Live-Demo',
+          zoomLabel: 'Vergrößern',
+          defaultUser: 'Nutzer',
+          privacyHtml: '<p>Alle YZ Studio Anwendungen und Erweiterungen (YZ Clean PC, YZ Type Keyboard, YZ Capture und YZ Curves) laufen 100% offline lokal auf deinem Gerät.</p><p>Wir erfassen, speichern oder teilen keine persönlichen Daten, Bildschirmaufnahmen, Tastatureingaben oder Dateien mit Dritten.</p><p>Datenschutz- oder Support-Anfragen: <span class="font-mono text-zinc-100">youssefmohamedcom4000@gmail.com</span></p>',
+        },
+        zh: {
+          brandSub: 'Windows 与创作者工具',
+          navProducts: '应用产品',
+          navShowcase: '交互预览',
+          navPrinciples: '工作室理念',
+          navFeedback: '反馈与联系',
+          navCta: '浏览应用',
+          heroBadge: 'Windows 桌面工具与创意插件 — 零广告、零追踪',
+          heroTitle: '为真实创作打造的轻量级桌面效率工具',
+          heroDesc: 'YZ Studio 专注开发纯离线 Windows 实用工具与创作者插件——为所有人提供实用免费工具，并在 Microsoft Store 发布专业桌面应用。',
+          heroPrimaryBtn: '浏览全部应用',
+          heroSecondaryBtn: '获取 YZ Capture',
+          statApps: '专注产品',
+          statOffline: '100% 本地离线',
+          statAds: '零广告与隐藏收费',
+          statPlatform: 'Windows 与 After Effects',
+          catalogEyebrow: 'YZ Studio 产品矩阵',
+          catalogTitle: '为你的工作流挑选最顺手的工具',
+          filterAll: '全部 (4)',
+          filterFree: '免费 (2)',
+          filterStore: 'Microsoft Store (3)',
+          showcaseEyebrow: '实时交互预览',
+          showcaseTitle: '下载前直接体验每款工具的核心界面',
+          principlesEyebrow: '为什么选择 YZ Studio？',
+          principlesTitle: '清晰模式：强力免费工具 + 官方商店专业应用',
+          principlesSub: '零干扰广告、零隐藏费用。我们打造真正好用的免费实用工具，并通过 Microsoft Store 安全分发专业桌面软件。',
+          p1Title: '100% 离线与隐私保护',
+          p1Desc: '所有应用均在本地运行，绝不上传你的文件、录屏内容或任何使用记录到外部服务器。',
+          p2Title: '为创作者而生',
+          p2Desc: '源自 After Effects、Blender 与 Premiere 的真实日常工作流，界面克制安静、不打扰专注。',
+          p3Title: '官方商店安全分发',
+          p3Desc: 'Microsoft Store 官方上架，一键干净安装、彻底卸载与自动更新。',
+          fbEyebrow: '你的反馈决定下一次更新',
+          fbTitle: '体验过我们的应用？欢迎留下评价或功能建议',
+          fbDesc: '支持 YZ Studio 最好的方式是在 Microsoft Store 留下真实评价、提出新功能想法或反馈问题。',
+          rateCleanTitle: '在商店评价 YZ Capture',
+          rateTypeTitle: '免费下载 YZ Curves 插件',
+          directMailTitle: '直接联系开发者',
+          formTitle: '发送反馈或功能建议',
+          formSub: '选择应用并填写内容——可直接打开邮件发送或一键复制。',
+          formProductLabel: '产品',
+          formTypeLabel: '消息类型',
+          optFeature: '功能建议',
+          optReview: '使用评价',
+          optBug: '问题反馈',
+          formNameLabel: '称呼（可选）',
+          formNamePh: '你的名字或昵称',
+          formMsgLabel: '内容',
+          formMsgPh: '写下你的使用感受或希望加入的功能...',
+          formSubmit: '通过邮件发送',
+          formCopy: '复制内容',
+          footerCopy: '© 2026 Youssef AlNaruzi. 保留所有权利。',
+          footerPrivacy: '隐私政策',
+          footerContact: '联系我们',
+          privacyTitle: '隐私政策 — YZ Studio',
+          privacyClose: '关闭',
+          inspectBtn: '交互预览',
+          copiedToast: '消息已复制到剪贴板',
+          openedMailToast: '已打开邮件草稿',
+          emptyMsgToast: '请先输入消息内容',
+          supportTitle: '自愿赞助支持',
+          supportSub: '如果这些工具帮到了你，欢迎自愿支持后续持续更新',
+          supportWalletLabel: 'InstaPay • Vodafone Cash',
+          supportCopy: '复制',
+          copiedPaypalToast: '已复制 PayPal 邮箱',
+          copiedWalletToast: '已复制 InstaPay / Vodafone Cash 号码',
+          pageTitle: 'YZ Studio — Windows 与创作者工具',
+          shotsUnit: '张截图',
+          copyLinkBtn: '复制链接',
+          copiedLinkPrefix: '已复制链接：',
+          comingSoonToastSuffix: '即将上架 Microsoft Store',
+          realShotsTitle: '真实界面截图 —',
+          realShotsSub: '点击图片全屏放大，或在下方切换截图',
+          tabShots: '软件截图',
+          tabDemo: '交互演示',
+          zoomLabel: '放大',
+          defaultUser: '用户',
+          privacyHtml: '<p>YZ Studio 旗下所有应用与插件（YZ Clean PC、YZ Type Keyboard、YZ Capture、YZ Curves）均在本地 100% 离线运行。</p><p>我们不会收集、存储、传输或向第三方共享任何个人数据、录屏文件、按键记录或本地文件。</p><p>隐私或技术支持联系：<span class="font-mono text-zinc-100">youssefmohamedcom4000@gmail.com</span></p>',
         }
       };
 
@@ -680,6 +1078,35 @@
 
       const products = [
         {
+          id: 'yz-capture',
+          name: 'YZ Capture',
+          icon: 'video',
+          categories: ['store'],
+          comingSoon: false,
+          badgeAr: 'الأبرز حالياً • Microsoft Store',
+          badgeEn: 'Featured • Microsoft Store',
+          badgeClass: 'border-sky-500/30 bg-sky-500/10 text-sky-300',
+          platformAr: 'Windows 10 / 11',
+          platformEn: 'Windows 10 / 11',
+          taglineAr: 'تصوير الشاشة والألعاب بالصوت والكاميرا حتى 4K مع أدوات شرح مباشر.',
+          taglineEn: 'Calm 4K screen & 120 FPS game recorder with live creator drawing & zoom.',
+          ctaAr: 'تحميل من Microsoft Store',
+          ctaEn: 'Get on Microsoft Store',
+          url: 'https://apps.microsoft.com/detail/9P0ZQXW4R8QB',
+          featuresAr: [
+            'تسجيل الشاشة حتى 4K ووضع الألعاب حتى 120 FPS ووضع تسجيل الصوت فقط (MP3/WAV)',
+            'أدوات شرح مباشر أثناء التسجيل: تكبير سلس (F8)، سبوت لايت (F6)، ورسم مباشر (F7)',
+            'فقاعة كاميرا الويب، إظهار اختصارات الكيبورد والماوس، ولقطة PNG فورية (F10)',
+            'واجهة رمادية هادئة تدعم 6 لغات منها العربية والإنجليزية مع مكتبة تسجيلات مدمجة'
+          ],
+          featuresEn: [
+            'Native/1080p/2K/4K Screen Mode, 60/120 FPS Game Mode, and Audio-Only (MP3/WAV)',
+            'Live creator tools: Smooth Zoom (F8), Spotlight (F6), and Live Drawing (F7)',
+            'Webcam bubble, key/mouse action feed, click ripples, and instant PNG shot (F10)',
+            'Calm neutral gray/white UI in 6 languages with built-in Saved Recordings library'
+          ]
+        },
+        {
           id: 'yz-clean-pc',
           name: 'YZ Clean PC',
           icon: 'gauge',
@@ -737,35 +1164,6 @@
           ]
         },
         {
-          id: 'yz-capture',
-          name: 'YZ Capture',
-          icon: 'video',
-          categories: ['store'],
-          comingSoon: true,
-          badgeAr: 'قريباً',
-          badgeEn: 'Coming Soon',
-          badgeClass: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
-          platformAr: 'Windows 10 / 11',
-          platformEn: 'Windows 10 / 11',
-          taglineAr: 'تصوير الشاشة والألعاب بالصوت والكاميرا حتى 4K مع أدوات شرح مباشر.',
-          taglineEn: 'Calm 4K screen & 120 FPS game recorder with live creator drawing & zoom.',
-          ctaAr: 'قريباً على Microsoft Store',
-          ctaEn: 'Coming Soon to Store',
-          url: '',
-          featuresAr: [
-            'تسجيل الشاشة حتى 4K ووضع الألعاب حتى 120 FPS ووضع تسجيل الصوت فقط (MP3/WAV)',
-            'أدوات شرح مباشر أثناء التسجيل: تكبير سلس (F8)، سبوت لايت (F6)، ورسم مباشر (F7)',
-            'فقاعة كاميرا الويب، إظهار اختصارات الكيبورد والماوس، ولقطة PNG فورية (F10)',
-            'واجهة رمادية هادئة تدعم 6 لغات منها العربية والإنجليزية مع مكتبة تسجيلات مدمجة'
-          ],
-          featuresEn: [
-            'Native/1080p/2K/4K Screen Mode, 60/120 FPS Game Mode, and Audio-Only (MP3/WAV)',
-            'Live creator tools: Smooth Zoom (F8), Spotlight (F6), and Live Drawing (F7)',
-            'Webcam bubble, key/mouse action feed, click ripples, and instant PNG shot (F10)',
-            'Calm neutral gray/white UI in 6 languages with built-in Saved Recordings library'
-          ]
-        },
-        {
           id: 'yz-curves',
           name: 'YZ Curves',
           icon: 'spline',
@@ -795,6 +1193,205 @@
         }
       ];
 
+      const productI18n = {
+        'yz-clean-pc': {
+          es: {
+            badge: '100% Gratis • Microsoft Store',
+            tagline: 'Limpiador offline seguro y Modo Render/Enfoque en 1 clic para creadores.',
+            cta: 'Obtener en Microsoft Store',
+            features: [
+              'Perfiles de Modo Render y Enfoque (Blender, After Effects, Photoshop, Gaming)',
+              'Limpieza segura del disco C: caché de Adobe, Blender, DaVinci Resolve y temporales',
+              'Control de apps en segundo plano, inicio, uso de RAM y monitor de red',
+              'Estado del disco y buscador de duplicados — 100% offline y sin anuncios'
+            ]
+          },
+          fr: {
+            badge: '100% Gratuit • Microsoft Store',
+            tagline: 'Nettoyeur PC hors ligne sécurisé et Mode Rendu/Focus en 1 clic pour créateurs.',
+            cta: 'Obtenir sur Microsoft Store',
+            features: [
+              'Profils Mode Rendu & Focus (Blender, After Effects, Photoshop, Gaming)',
+              'Nettoyage sûr du disque C: caches Adobe, Blender, DaVinci Resolve et fichiers temporaires',
+              'Gestion des apps en arrière-plan, démarrage, RAM et moniteur réseau',
+              'Santé du disque et détection de doublons — 100% hors ligne et sans pub'
+            ]
+          },
+          de: {
+            badge: '100% Kostenlos • Microsoft Store',
+            tagline: 'Sicherer Offline-PC-Cleaner & 1-Klick-Render-Fokusmodus für Creator.',
+            cta: 'Im Microsoft Store holen',
+            features: [
+              'Render- & Fokusmodus-Profile (Blender, After Effects, Photoshop, Gaming)',
+              'Sichere C:-Bereinigung für Windows-Temp, Adobe-, Blender- & DaVinci-Cache',
+              'Hintergrund-Apps, Autostart-Manager, RAM- & Netzwerk-Monitor',
+              'Laufwerksstatus & Duplikatsuche — 100% offline und werbefrei'
+            ]
+          },
+          zh: {
+            badge: '100% 免费 • Microsoft Store',
+            tagline: '安全离线系统清理与一键渲染专注模式，专为创作者打造。',
+            cta: '前往 Microsoft Store 获取',
+            features: [
+              '渲染与专注模式预设（Blender、After Effects、Photoshop、游戏模式）',
+              '安全清理 C 盘：Windows 临时文件及 Adobe、Blender、DaVinci 缓存',
+              '后台应用、开机启动管理、内存与实时网络监控',
+              '硬盘健康检测与重复文件查找——100% 离线无广告'
+            ]
+          }
+        },
+        'yz-type': {
+          es: {
+            badge: 'Próximamente',
+            tagline: 'Teclado flotante de escritorio con dictado por voz offline y personalización total.',
+            cta: 'Próximamente en Store',
+            features: [
+              'Ventana flotante siempre visible sin robar foco con barra mini y atajo Alt+Space',
+              'Dictado por voz 100% offline sin conexión a internet',
+              '10 temas integrados, 5 efectos de luz (Ripple, Pulse, Wave) y fondos personalizados',
+              '9 distribuciones de idiomas, teclas modificadoras fijas y captura rápida'
+            ]
+          },
+          fr: {
+            badge: 'Bientôt disponible',
+            tagline: 'Clavier flottant de bureau avec dictée vocale hors ligne et personnalisation complète.',
+            cta: 'Bientôt sur le Store',
+            features: [
+              'Fenêtre flottante sans vol de focus avec mini-barre et raccourci Alt+Space',
+              'Dictée vocale 100% hors ligne sans internet',
+              '10 thèmes intégrés, 5 effets lumineux (Ripple, Pulse, Wave) et fonds personnalisés',
+              '9 dispositions de langues, maintien des modificateurs et capture en 1 clic'
+            ]
+          },
+          de: {
+            badge: 'Demnächst',
+            tagline: 'Schwebende Desktop-Tastatur mit Offline-Spracheingabe & voller Anpassung.',
+            cta: 'Bald im Microsoft Store',
+            features: [
+              'Fokusfreie schwebende Tastatur mit Mini-Leiste & Alt+Space-Shortcut',
+              '100% Offline-Spracheingabe ganz ohne Internet',
+              '10 Themes, 5 Lichteffekte (Ripple, Pulse, Wave) & eigene Hintergründe',
+              '9 Tastaturlayouts, Einrastfunktion und 1-Klick-Screenshot'
+            ]
+          },
+          zh: {
+            badge: '即将推出',
+            tagline: '不抢占焦点的悬浮桌面键盘，支持纯离线语音输入与深度自定义。',
+            cta: '即将上架商店',
+            features: [
+              '始终置顶且不抢焦点的悬浮窗口，支持迷你条与 Alt+Space 快捷呼出',
+              '100% 纯离线语音输入，无需联网',
+              '内置 10 款主题、5 种灯效（涟漪/脉冲/波浪）与自定义背景',
+              '支持 9 种语言布局、粘滞修饰键与一键截图'
+            ]
+          }
+        },
+        'yz-capture': {
+          es: {
+            badge: 'Disponible • Microsoft Store',
+            tagline: 'Grabador 4K de pantalla y juegos a 120 FPS con dibujo en vivo, zoom y cámara.',
+            cta: 'Obtener en Microsoft Store',
+            features: [
+              'Grabación de pantalla hasta 4K, Modo Juego 60/120 FPS y solo audio (MP3/WAV)',
+              'Herramientas en vivo: Zoom suave (F8), Foco/Spotlight (F6) y dibujo en pantalla (F7)',
+              'Burbuja de webcam, visor de teclas/clics y captura PNG instantánea (F10)',
+              'Interfaz limpia en 6 idiomas con biblioteca integrada de grabaciones'
+            ]
+          },
+          fr: {
+            badge: 'Disponible • Microsoft Store',
+            tagline: 'Enregistreur d’écran 4K & jeux 120 FPS avec dessin en direct, zoom et webcam.',
+            cta: 'Obtenir sur Microsoft Store',
+            features: [
+              'Enregistrement d’écran jusqu’à 4K, Mode Jeu 60/120 FPS et audio seul (MP3/WAV)',
+              'Outils créateurs en direct : Zoom fluide (F8), Spotlight (F6) et dessin (F7)',
+              'Bulle webcam, affichage des raccourcis clavier/souris et capture PNG (F10)',
+              'Interface sobre en 6 langues avec bibliothèque d’enregistrements intégrée'
+            ]
+          },
+          de: {
+            badge: 'Jetzt verfügbar • Microsoft Store',
+            tagline: 'Ruhiger 4K-Bildschirm- & 120-FPS-Game-Recorder mit Live-Zeichnen & Zoom.',
+            cta: 'Im Microsoft Store holen',
+            features: [
+              'Bis zu 4K Bildschirmaufnahme, 60/120 FPS Game-Modus & Nur-Audio (MP3/WAV)',
+              'Live-Creator-Tools: Sanfter Zoom (F8), Spotlight (F6) & Live-Zeichnen (F7)',
+              'Webcam-Bubble, Tasten-/Maus-Overlay, Klick-Effekte & PNG-Screenshot (F10)',
+              'Klare Oberfläche in 6 Sprachen mit integrierter Aufnahmebibliothek'
+            ]
+          },
+          zh: {
+            badge: '现已上架 • Microsoft Store',
+            tagline: '4K 录屏与 120 FPS 游戏录制工具，内置实时缩放、聚光灯与屏幕标注。',
+            cta: '前往 Microsoft Store 获取',
+            features: [
+              '支持原生/1080p/2K/4K 录屏、60/120 FPS 游戏模式与纯音频录制（MP3/WAV）',
+              '录制中实时创作工具：平滑缩放 (F8)、聚光灯 (F6) 与实时画笔标注 (F7)',
+              '摄像头气泡、键盘鼠标按键提示、点击波纹与即时 PNG 截图 (F10)',
+              '安静克制的深灰界面，原生支持 6 种语言并内置录制文件库'
+            ]
+          }
+        },
+        'yz-curves': {
+          es: {
+            badge: '100% Gratis • Descarga Directa',
+            tagline: 'Panel ágil de curvas de movimiento y transiciones cinematográficas para After Effects.',
+            cta: 'Descargar YZ-Curves.zip',
+            features: [
+              'Flujo en 3 pestañas: Curves, Transitions y Custom ★ para favoritos',
+              'Vista previa 16:9 en vivo de transiciones cinematográficas antes de aplicar',
+              'Barra rápida: Center Anchor, Motion Blur, Stagger y Copy/Paste/Flip',
+              'Modos inteligentes: At Playhead, Auto-Snap Cut y All Markers'
+            ]
+          },
+          fr: {
+            badge: '100% Gratuit • Téléchargement Direct',
+            tagline: 'Panneau fluide de courbes de mouvement et transitions cinématiques pour After Effects.',
+            cta: 'Télécharger YZ-Curves.zip',
+            features: [
+              'Flux en 3 onglets : Curves, Transitions et Custom ★ favoris',
+              'Aperçu 16:9 en direct des transitions avant application sur la timeline',
+              'Barre rapide : Center Anchor, Motion Blur, Stagger et Copy/Paste/Flip',
+              'Modes intelligents : At Playhead, Auto-Snap Cut et All Markers'
+            ]
+          },
+          de: {
+            badge: '100% Kostenlos • Direkter Download',
+            tagline: 'Schnelles Panel für Bewegungskurven & filmische Übergänge in After Effects.',
+            cta: 'YZ-Curves.zip herunterladen',
+            features: [
+              'Klares 3-Tab-Layout: Curves, Transitions und Custom ★ Favoriten',
+              'Live-16:9-Vorschau filmischer Übergänge vor dem Anwenden',
+              'Schnellleiste: Center Anchor, Motion Blur, Stagger & Copy/Paste/Flip',
+              'Smarte Platzierung: At Playhead, Auto-Snap Cut & All Markers'
+            ]
+          },
+          zh: {
+            badge: '100% 免费 • 直接下载',
+            tagline: '专为 After Effects 打造的流畅动画曲线与电影感转场扩展面板。',
+            cta: '下载 YZ-Curves.zip',
+            features: [
+              '清晰的 3 标签工作流：Curves 曲线、Transitions 转场与 Custom ★ 收藏',
+              '置顶 16:9 电影感转场实时预览，应用前一目了然',
+              '快捷工具栏：居中锚点、运动模糊、错帧与曲线复制/粘贴/翻转',
+              '智能应用模式：当前时间指示器、自动吸附剪辑点与全部标记'
+            ]
+          }
+        }
+      };
+
+      function getProductCopy(p) {
+        const lang = state.lang;
+        if (lang === 'ar') {
+          return { badge: p.badgeAr, platform: p.platformAr, tagline: p.taglineAr, cta: p.ctaAr, features: p.featuresAr };
+        }
+        const loc = productI18n[p.id] && productI18n[p.id][lang];
+        if (loc) {
+          return { badge: loc.badge, platform: p.platformEn, tagline: loc.tagline, cta: loc.cta, features: loc.features };
+        }
+        return { badge: p.badgeEn, platform: p.platformEn, tagline: p.taglineEn, cta: p.ctaEn, features: p.featuresEn };
+      }
+
       function showToast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
@@ -808,13 +1405,12 @@
       }
 
       function applyStaticTranslations() {
-        const dict = i18n[state.lang];
+        const dict = i18n[state.lang] || i18n.en;
         document.documentElement.lang = state.lang;
         document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
-        document.title = state.lang === 'ar'
-          ? 'YZ Studio — أدوات ويندوز وصنّاع المحتوى'
-          : 'YZ Studio — Windows & Creator Tools';
-        document.getElementById('langToggleLabel').textContent = state.lang === 'ar' ? 'English' : 'العربية';
+        document.title = dict.pageTitle || 'YZ Studio — Windows & Creator Tools';
+        const langSelectEl = document.getElementById('langSelect');
+        if (langSelectEl) langSelectEl.value = state.lang;
 
         document.querySelectorAll('[data-i18n]').forEach((el) => {
           const key = el.getAttribute('data-i18n');
@@ -826,24 +1422,19 @@
         });
 
         const privacyBody = document.querySelector('[data-i18n="privacyBody"]');
-        if (privacyBody) {
-          privacyBody.innerHTML = state.lang === 'ar'
-            ? `<p>جميع تطبيقات وإضافات YZ Studio (بما في ذلك YZ Clean PC وYZ Type Keyboard وYZ Capture وYZ Curves) مصممة للعمل محلياً على جهازك بالكامل (100% Offline).</p>
-               <p>لا نقوم بجمع أو تخزين أو مشاركة أي بيانات شخصية أو ملفات أو تسجيلات شاشة أو سجل كتابة مع أي جهات خارجية. إعداداتك تبقى محفوظة على جهازك فقط.</p>
-               <p>للاستفسارات الخاصة بالخصوصية أو الدعم الفني: <span dir="ltr" class="font-mono text-zinc-100">youssefmohamedcom4000@gmail.com</span></p>`
-            : `<p>All YZ Studio applications and extensions (including YZ Clean PC, YZ Type Keyboard, YZ Capture, and YZ Curves) are engineered to run 100% offline locally on your device.</p>
-               <p>We do not collect, store, transmit, or share personal data, screen recordings, keystrokes, or files with third parties. Your preferences remain on your machine.</p>
-               <p>For privacy or support inquiries: <span class="font-mono text-zinc-100">youssefmohamedcom4000@gmail.com</span></p>`;
+        if (privacyBody && dict.privacyHtml) {
+          privacyBody.innerHTML = dict.privacyHtml;
         }
       }
 
       function renderProductCards() {
         const grid = document.getElementById('productCardsGrid');
         const filtered = products.filter((p) => state.filter === 'all' || p.categories.includes(state.filter));
-        const isAr = state.lang === 'ar';
+        const dict = i18n[state.lang] || i18n.en;
 
         grid.innerHTML = filtered.map((p) => {
           const isSelected = p.id === state.activeProductId;
+          const copy = getProductCopy(p);
           const shots = productScreenshots[p.id] || [];
           const coverHtml = shots.length ? `
             <button type="button" data-select-product="${p.id}" class="group relative mb-5 block w-full overflow-hidden rounded-xl border border-white/10 bg-zinc-950 text-start focus:outline-none">
@@ -852,7 +1443,7 @@
               </div>
               <span class="absolute bottom-2.5 end-2.5 inline-flex items-center gap-1 rounded-lg border border-white/15 bg-black/75 px-2.5 py-1 text-[11px] font-semibold text-zinc-100 backdrop-blur">
                 <i data-lucide="images" class="h-3 w-3 text-zinc-300"></i>
-                <span>${isAr ? `${shots.length} صور` : `${shots.length} shots`}</span>
+                <span>${shots.length} ${dict.shotsUnit}</span>
               </span>
             </button>
           ` : '';
@@ -867,20 +1458,20 @@
                     </div>
                     <div>
                       <h3 class="text-lg font-extrabold text-zinc-100">${p.name}</h3>
-                      <span class="text-xs text-zinc-500">${isAr ? p.platformAr : p.platformEn}</span>
+                      <span class="text-xs text-zinc-500">${copy.platform}</span>
                     </div>
                   </div>
                   <span class="rounded-full border px-2.5 py-1 text-[11px] font-semibold ${p.badgeClass}">
-                    ${isAr ? p.badgeAr : p.badgeEn}
+                    ${copy.badge}
                   </span>
                 </div>
 
                 <p class="mt-4 text-sm leading-relaxed text-zinc-300">
-                  ${isAr ? p.taglineAr : p.taglineEn}
+                  ${copy.tagline}
                 </p>
 
                 <ul class="mt-4 space-y-2">
-                  ${(isAr ? p.featuresAr : p.featuresEn).slice(0, 3).map((f) => `
+                  ${copy.features.slice(0, 3).map((f) => `
                     <li class="flex items-start gap-2 text-xs leading-relaxed text-zinc-400">
                       <i data-lucide="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-300"></i>
                       <span>${f}</span>
@@ -893,15 +1484,15 @@
                 ${p.comingSoon ? `
                 <button type="button" data-coming-soon="${p.name}" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-2.5 text-xs font-bold text-amber-200 transition hover:bg-amber-500/15">
                   <i data-lucide="clock" class="h-3.5 w-3.5"></i>
-                  <span>${isAr ? p.ctaAr : p.ctaEn}</span>
+                  <span>${copy.cta}</span>
                 </button>` : `
                 <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-zinc-100 px-4 py-2.5 text-xs font-bold text-zinc-950 transition hover:bg-white">
-                  <span>${isAr ? p.ctaAr : p.ctaEn}</span>
+                  <span>${copy.cta}</span>
                   <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
                 </a>`}
                 <button type="button" data-select-product="${p.id}" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-zinc-200 transition hover:bg-zinc-800">
                   <i data-lucide="play" class="h-3.5 w-3.5 text-zinc-400"></i>
-                  <span>${i18n[state.lang].inspectBtn}</span>
+                  <span>${dict.inspectBtn}</span>
                 </button>
               </div>
             </article>
@@ -917,9 +1508,7 @@
         grid.querySelectorAll('[data-coming-soon]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const name = btn.getAttribute('data-coming-soon');
-            showToast(state.lang === 'ar'
-              ? `${name} سيتوفر للتحميل قريباً على Microsoft Store`
-              : `${name} is coming soon to Microsoft Store`);
+            showToast(`${name} ${(i18n[state.lang] || i18n.en).comingSoonToastSuffix}`);
           });
         });
       }
@@ -949,22 +1538,23 @@
       }
 
       function renderShowcaseInfo(product) {
-        const isAr = state.lang === 'ar';
+        const dict = i18n[state.lang] || i18n.en;
+        const copy = getProductCopy(product);
         const panel = document.getElementById('showcaseInfoPanel');
         panel.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-2">
               <span class="rounded-full border px-2.5 py-1 text-[11px] font-semibold ${product.badgeClass}">
-                ${isAr ? product.badgeAr : product.badgeEn}
+                ${copy.badge}
               </span>
-              <span class="text-xs font-medium text-zinc-500">${isAr ? product.platformAr : product.platformEn}</span>
+              <span class="text-xs font-medium text-zinc-500">${copy.platform}</span>
             </div>
 
             <h3 class="mt-4 text-2xl font-extrabold text-zinc-100">${product.name}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-400">${isAr ? product.taglineAr : product.taglineEn}</p>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">${copy.tagline}</p>
 
             <div class="mt-5 space-y-2.5">
-              ${(isAr ? product.featuresAr : product.featuresEn).map((f) => `
+              ${copy.features.map((f) => `
                 <div class="flex items-start gap-2.5 rounded-xl border border-white/6 bg-zinc-950/60 px-3.5 py-2.5 text-xs leading-relaxed text-zinc-300">
                   <i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-zinc-200"></i>
                   <span>${f}</span>
@@ -977,15 +1567,15 @@
             ${product.comingSoon ? `
             <button type="button" id="showcaseComingSoonBtn" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-200 transition hover:bg-amber-500/15">
               <i data-lucide="clock" class="h-3.5 w-3.5"></i>
-              <span>${isAr ? product.ctaAr : product.ctaEn}</span>
+              <span>${copy.cta}</span>
             </button>` : `
             <a href="${product.url}" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-zinc-100 px-4 py-3 text-xs font-bold text-zinc-950 transition hover:bg-white">
-              <span>${isAr ? product.ctaAr : product.ctaEn}</span>
+              <span>${copy.cta}</span>
               <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
             </a>`}
             <button type="button" id="copyProductLinkBtn" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-zinc-900 px-3.5 py-3 text-xs font-semibold text-zinc-200 transition hover:bg-zinc-800">
               <i data-lucide="link" class="h-3.5 w-3.5 text-zinc-400"></i>
-              <span>${isAr ? 'نسخ الرابط' : 'Copy Link'}</span>
+              <span>${dict.copyLinkBtn}</span>
             </button>
           </div>
         `;
@@ -993,14 +1583,12 @@
         const csBtn = document.getElementById('showcaseComingSoonBtn');
         if (csBtn) {
           csBtn.addEventListener('click', () => {
-            showToast(isAr
-              ? `${product.name} سيتوفر للتحميل قريباً على Microsoft Store`
-              : `${product.name} is coming soon to Microsoft Store`);
+            showToast(`${product.name} ${dict.comingSoonToastSuffix}`);
           });
         }
         document.getElementById('copyProductLinkBtn').addEventListener('click', () => {
           const shareUrl = `https://youssefalnaruzi.github.io/#${product.id}`;
-          copyText(shareUrl, isAr ? `تم نسخ رابط ${product.name}` : `Copied link for ${product.name}`);
+          copyText(shareUrl, `${dict.copiedLinkPrefix} ${product.name}`);
         });
       }
 
@@ -1029,12 +1617,12 @@
           panel.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 pb-4">
               <div>
-                <div class="text-sm font-bold text-zinc-100">${isAr ? `لقطات حقيقية من ${product.name}` : `Real Screenshots — ${product.name}`}</div>
-                <div class="text-xs text-zinc-400">${isAr ? 'اضغط على الصورة للتكبير أو بدّل بين اللقطات بالأسفل' : 'Click the image to zoom fullscreen or switch shots below'}</div>
+                <div class="text-sm font-bold text-zinc-100">${(i18n[state.lang] || i18n.en).realShotsTitle} ${product.name}</div>
+                <div class="text-xs text-zinc-400">${(i18n[state.lang] || i18n.en).realShotsSub}</div>
               </div>
               <div class="inline-flex rounded-xl border border-white/10 bg-zinc-950 p-1">
-                <button type="button" data-showcase-mode="gallery" class="rounded-lg bg-zinc-100 px-3 py-1 text-[11px] font-bold text-zinc-950">${isAr ? 'صور البرنامج' : 'Screenshots'}</button>
-                <button type="button" data-showcase-mode="demo" class="rounded-lg px-3 py-1 text-[11px] font-semibold text-zinc-400 hover:text-zinc-100">${isAr ? 'محاكاة تفاعلية' : 'Live Demo'}</button>
+                <button type="button" data-showcase-mode="gallery" class="rounded-lg bg-zinc-100 px-3 py-1 text-[11px] font-bold text-zinc-950">${(i18n[state.lang] || i18n.en).tabShots}</button>
+                <button type="button" data-showcase-mode="demo" class="rounded-lg px-3 py-1 text-[11px] font-semibold text-zinc-400 hover:text-zinc-100">${(i18n[state.lang] || i18n.en).tabDemo}</button>
               </div>
             </div>
 
@@ -1043,7 +1631,7 @@
                 <img src="${currentShot.src}" alt="${isAr ? currentShot.capAr : currentShot.capEn}" class="max-h-[380px] w-full object-contain bg-zinc-950 transition duration-300 group-hover:scale-[1.01]" />
                 <span class="absolute bottom-3 end-3 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/75 px-2.5 py-1 text-[11px] font-semibold text-zinc-100 backdrop-blur">
                   <i data-lucide="maximize-2" class="h-3.5 w-3.5"></i>
-                  <span>${isAr ? 'تكبير' : 'Zoom'}</span>
+                  <span>${(i18n[state.lang] || i18n.en).zoomLabel}</span>
                 </span>
               </button>
               <p class="mt-2.5 text-center text-xs font-medium text-zinc-300">${isAr ? currentShot.capAr : currentShot.capEn}</p>
@@ -1084,8 +1672,8 @@
           toggleBar.className = 'mb-4 flex items-center justify-end';
           toggleBar.innerHTML = `
             <div class="inline-flex rounded-xl border border-white/10 bg-zinc-950 p-1">
-              <button type="button" data-showcase-mode="gallery" class="rounded-lg px-3 py-1 text-[11px] font-semibold text-zinc-400 hover:text-zinc-100">${isAr ? 'صور البرنامج' : 'Screenshots'}</button>
-              <button type="button" data-showcase-mode="demo" class="rounded-lg bg-zinc-100 px-3 py-1 text-[11px] font-bold text-zinc-950">${isAr ? 'محاكاة تفاعلية' : 'Live Demo'}</button>
+              <button type="button" data-showcase-mode="gallery" class="rounded-lg px-3 py-1 text-[11px] font-semibold text-zinc-400 hover:text-zinc-100">${(i18n[state.lang] || i18n.en).tabShots}</button>
+              <button type="button" data-showcase-mode="demo" class="rounded-lg bg-zinc-100 px-3 py-1 text-[11px] font-bold text-zinc-950">${(i18n[state.lang] || i18n.en).tabDemo}</button>
             </div>
           `;
           panel.prepend(toggleBar);
@@ -1486,7 +2074,7 @@
       function buildFeedbackPayload() {
         const product = document.getElementById('fbProduct').value;
         const type = document.getElementById('fbType').value;
-        const name = document.getElementById('fbName').value.trim() || (state.lang === 'ar' ? 'مستخدم' : 'User');
+        const name = document.getElementById('fbName').value.trim() || (i18n[state.lang] || i18n.en).defaultUser;
         const msg = document.getElementById('fbMessage').value.trim();
         const subject = `[YZ Studio - ${product}] ${type.toUpperCase()}`;
         const body = `Product: ${product}\nType: ${type}\nFrom: ${name}\n\n${msg}`;
@@ -1494,11 +2082,14 @@
       }
 
       // Event Listeners
-      document.getElementById('langToggleBtn').addEventListener('click', () => {
-        state.lang = state.lang === 'ar' ? 'en' : 'ar';
-        try { localStorage.setItem('yz_lang', state.lang); } catch (_) {}
-        applyStaticTranslations();
-        selectProduct(state.activeProductId, false);
+      document.getElementById('langSelect').addEventListener('change', (e) => {
+        const nextLang = e.target.value;
+        if (i18n[nextLang]) {
+          state.lang = nextLang;
+          try { localStorage.setItem('yz_lang', state.lang); } catch (_) {}
+          applyStaticTranslations();
+          selectProduct(state.activeProductId, false);
+        }
       });
 
       document.getElementById('mobileMenuBtn').addEventListener('click', () => {
@@ -1546,6 +2137,11 @@
         copyText(body, i18n[state.lang].copiedToast);
       });
 
+      document.getElementById('copyPaypalBtn').addEventListener('click', () => {
+        copyText('youssefmohamedcom4000@gmail.com', i18n[state.lang].copiedPaypalToast);
+      });
+
+
       // Privacy Modal
       const modal = document.getElementById('privacyModal');
       function openModal() { modal.classList.remove('hidden'); modal.classList.add('flex'); }
@@ -1566,11 +2162,47 @@
         if (e.key === 'Escape') { closeLightbox(); closeModal(); }
       });
 
+      function detectVisitorLang() {
+        // 1. Check browser preferred languages first
+        const navLangs = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || ''];
+        for (const raw of navLangs) {
+          const code = String(raw || '').toLowerCase().split('-')[0];
+          if (code === 'es' || code === 'fr' || code === 'de' || code === 'zh' || code === 'ar') {
+            return code;
+          }
+          if (code === 'en') break;
+        }
+        // 2. Fallback to visitor country/region via IANA timezone (zero tracking, 100% client-side)
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          const arZones = ['Africa/Cairo','Asia/Riyadh','Asia/Dubai','Asia/Kuwait','Asia/Qatar','Asia/Bahrain','Asia/Muscat','Asia/Amman','Asia/Beirut','Asia/Baghdad','Asia/Damascus','Asia/Gaza','Asia/Hebron','Asia/Aden','Africa/Casablanca','Africa/Algiers','Africa/Tunis','Africa/Tripoli','Africa/Khartoum'];
+          const esZones = ['Europe/Madrid','Atlantic/Canary','America/Mexico_City','America/Bogota','America/Lima','America/Santiago','America/Argentina/Buenos_Aires','America/Caracas','America/Guayaquil','America/Montevideo','America/Asuncion','America/La_Paz','America/Costa_Rica','America/Panama','America/Guatemala','America/Santo_Domingo','America/Havana'];
+          const frZones = ['Europe/Paris','Europe/Brussels','Europe/Luxembourg','Europe/Monaco'];
+          const deZones = ['Europe/Berlin','Europe/Vienna','Europe/Zurich'];
+          const zhZones = ['Asia/Shanghai','Asia/Chongqing','Asia/Harbin','Asia/Urumqi','Asia/Taipei','Asia/Hong_Kong','Asia/Macau'];
+          if (arZones.includes(tz)) return 'ar';
+          if (esZones.includes(tz)) return 'es';
+          if (frZones.includes(tz)) return 'fr';
+          if (deZones.includes(tz)) return 'de';
+          if (zhZones.includes(tz)) return 'zh';
+        } catch (_) {}
+        // 3. Default to English for all other international visitors
+        return 'en';
+      }
+
       // Init
       try {
         const savedLang = localStorage.getItem('yz_lang');
-        if (savedLang === 'en' || savedLang === 'ar') state.lang = savedLang;
-      } catch (_) {}
+        if (savedLang && i18n[savedLang]) {
+          state.lang = savedLang;
+        } else {
+          state.lang = detectVisitorLang();
+        }
+      } catch (_) {
+        state.lang = detectVisitorLang();
+      }
 
       const hashId = window.location.hash.replace('#', '');
       if (products.some((p) => p.id === hashId)) {
